@@ -1,0 +1,3795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ELIVAAS — Culture-first private luxury villas for University Fests, Music Festivals, and Art &amp; History events across India and Dubai." />
+  <title>ELIVAAS // Culture-First Luxury Villas for Modern India</title>
+
+  <!-- Official ELIVAAS Typography: Baskervville + Gotham Rounded (Nunito rounded geometric fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+  <style>
+    /* ==========================================================================
+       ELIVAAS OFFICIAL BRAND TOKENS — HIGH-CONTRAST MOTION SYSTEM
+       ========================================================================== */
+    :root {
+      --font-serif: 'Baskervville', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Gotham Rounded', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      /* High-Contrast Brand Surfaces (Zero Cream Washes) */
+      --bg-black: #151515;
+      --bg-charcoal: #1A1A1A;
+      --bg-white: #FFFFFF;
+      --bg-burgundy: #800020;
+      --bg-burgundy-deep: #39010E;
+
+      /* Official Color Accents */
+      --primary-500: #800020;
+      --primary-600: #6D001B;
+      --primary-900: #39010E;
+      --gold-200: #F5D6B3;
+      --gold-300: #EFBF8E;
+      --gold-400: #D6A171;
+      --gold-500: #B18457;
+
+      /* Ink & Hairlines */
+      --ink-dark: #151515;
+      --ink-muted: #533D3B;
+      --line-light: #DDD2CB;
+      --line-dark: rgba(255, 255, 255, 0.16);
+
+      /* Semantic */
+      --error-500: #FF114C;
+      --error-700: #E7003A;
+      --success-600: #009B70;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --max-w: 1320px;
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    section[id], aside[id] {
+      scroll-margin-top: 84px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      background: var(--bg-black);
+      color: var(--bg-white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-style: normal;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .slash-tag {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 16px;
+    }
+
+    .slash-tag--burgundy {
+      color: var(--primary-500);
+    }
+
+    /* Desktop Custom Architectural Cursor Follower */
+    .cursor-ring {
+      display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .cursor-ring {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 30px;
+        height: 30px;
+        border: 1.5px solid var(--gold-300);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 999;
+        transform: translate(-100px, -100px);
+        transition: width 200ms var(--ease), height 200ms var(--ease), border-color 200ms ease, background 200ms ease;
+        mix-blend-mode: difference;
+      }
+      .cursor-ring.is-hover {
+        width: 52px;
+        height: 52px;
+        background: rgba(239, 191, 142, 0.16);
+      }
+    }
+
+    /* ==========================================================================
+       STICKY HEADER
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(21, 21, 21, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(214, 161, 113, 0.5);
+      background: var(--bg-black);
+      flex-shrink: 0;
+      transition: transform 320ms var(--spring);
+    }
+
+    .brand-lockup:hover .brand-logo {
+      transform: rotate(-8deg) scale(1.06);
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      letter-spacing: 0.24em;
+      color: var(--bg-white);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+      position: relative;
+      padding: 6px 0;
+      transition: color 180ms ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--gold-300);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 260ms var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-200);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Bold Architectural Buttons with Wipe Hover Animation (Zero Arrows) */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: 2px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 200ms var(--spring), background 200ms ease, color 200ms ease, border-color 200ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn--burgundy {
+      background: var(--primary-500);
+      color: var(--bg-white);
+    }
+
+    .btn--burgundy:hover {
+      background: var(--primary-600);
+      transform: translateY(-2px);
+    }
+
+    .btn--gold {
+      background: var(--gold-400);
+      color: var(--ink-dark);
+    }
+
+    .btn--gold:hover {
+      background: var(--gold-300);
+      transform: translateY(-2px);
+    }
+
+    .btn--dark {
+      background: var(--bg-black);
+      color: var(--bg-white);
+    }
+
+    .btn--dark:hover {
+      background: var(--primary-500);
+      transform: translateY(-2px);
+    }
+
+    .btn--outline-white {
+      background: transparent;
+      color: var(--bg-white);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    .btn--outline-white:hover {
+      border-color: var(--gold-300);
+      color: var(--gold-200);
+      transform: translateY(-2px);
+    }
+
+    .btn--outline-dark {
+      background: transparent;
+      color: var(--ink-dark);
+      border-color: var(--ink-dark);
+    }
+
+    .btn--outline-dark:hover {
+      background: var(--ink-dark);
+      color: var(--bg-white);
+    }
+
+    .btn--sm {
+      padding: 9px 16px;
+      font-size: 0.76rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: var(--bg-white);
+      width: 42px;
+      height: 42px;
+      border-radius: 2px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--bg-charcoal);
+      border-bottom: 1px solid var(--line-dark);
+      padding: 16px 20px 24px;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer a {
+      display: block;
+      padding: 13px 0;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bg-white);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .mobile-drawer .btn {
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    /* ==========================================================================
+       HERO — INTERACTIVE WIREFRAME CANVAS + ROTATING SEAL + LEAD CAPTURE
+       ========================================================================== */
+    .hero {
+      position: relative;
+      background: var(--bg-black);
+      color: var(--bg-white);
+      padding: 58px 0 76px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      animation: subtleDrift 28s ease-in-out infinite alternate;
+    }
+
+    @keyframes subtleDrift {
+      0% { transform: scale(1.0); }
+      100% { transform: scale(1.07); }
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, rgba(21, 21, 21, 0.92) 0%, rgba(21, 21, 21, 0.72) 55%, rgba(21, 21, 21, 0.88) 100%);
+    }
+
+    #heroGridCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .hero-headline-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    /* Rotating Circular Graphic Seal */
+    .rotating-seal {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      margin-top: 6px;
+      animation: sealSpin 22s linear infinite;
+    }
+
+    @keyframes sealSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-monumental {
+      font-family: var(--font-serif);
+      font-size: clamp(2.85rem, 5.2vw, 4.95rem);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: var(--bg-white);
+      margin-bottom: 22px;
+    }
+
+    .hero-monumental.is-switching {
+      animation: clipSlideUp 420ms var(--ease);
+    }
+
+    @keyframes clipSlideUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-monumental .gold-word {
+      color: var(--gold-300);
+    }
+
+    .hero-sub {
+      font-size: 1.06rem;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+
+    .hero-tabs {
+      display: flex;
+      gap: 24px;
+      border-bottom: 1px solid var(--line-dark);
+      margin-bottom: 26px;
+    }
+
+    .hero-tab {
+      background: none;
+      border: none;
+      padding: 0 0 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.56);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+
+    .hero-tab:hover, .hero-tab.is-active {
+      color: var(--gold-200);
+      border-bottom-color: var(--gold-400);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 38px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      color: var(--gold-200);
+      line-height: 1.05;
+    }
+
+    .stat-txt {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       LEAD CAPTURE PANEL (PURE WHITE, SALES-READY)
+       ========================================================================== */
+    .lead-box {
+      background: var(--bg-white);
+      color: var(--ink-dark);
+      padding: 34px 30px;
+      border-radius: 2px;
+      border-top: 4px solid var(--primary-500);
+      box-shadow: 0 30px 64px rgba(0, 0, 0, 0.44);
+      transition: transform 240ms var(--ease), box-shadow 240ms ease;
+    }
+
+    .lead-box.is-highlighted {
+      box-shadow: 0 0 0 3px var(--gold-300), 0 30px 64px rgba(0, 0, 0, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .lead-box h2 {
+      font-size: 1.9rem;
+      color: var(--ink-dark);
+      margin-bottom: 6px;
+    }
+
+    .lead-box__sub {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .event-segment {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1.5px solid var(--ink-dark);
+      margin-bottom: 18px;
+    }
+
+    .event-seg-btn {
+      border: none;
+      background: var(--bg-white);
+      padding: 10px 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      cursor: pointer;
+      border-right: 1.5px solid var(--ink-dark);
+      transition: background 160ms ease, color 160ms ease;
+    }
+
+    .event-seg-btn:last-child {
+      border-right: none;
+    }
+
+    .event-seg-btn.is-active {
+      background: var(--ink-dark);
+      color: var(--gold-200);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      margin-bottom: 5px;
+    }
+
+    .form-label span {
+      color: var(--primary-500);
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--line-light);
+      border-radius: 2px;
+      background: var(--bg-white);
+      color: var(--ink-dark);
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: border-color 160ms ease;
+    }
+
+    .form-input:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--primary-500);
+    }
+
+    .form-input.is-error, .form-select.is-error {
+      border-color: var(--error-500);
+    }
+
+    .phone-wrap {
+      display: flex;
+    }
+
+    .phone-code {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 12px;
+      background: #F2F2F2;
+      border: 1.5px solid var(--line-light);
+      border-right: none;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .field-error {
+      display: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--error-700);
+      margin-top: 4px;
+    }
+
+    .field-error.is-visible {
+      display: block;
+    }
+
+    .quick-dests {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .dest-btn {
+      padding: 5px 10px;
+      border: 1px solid var(--line-light);
+      background: var(--bg-white);
+      color: var(--ink-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .dest-btn:hover, .dest-btn.is-selected {
+      background: var(--primary-500);
+      border-color: var(--primary-500);
+      color: var(--bg-white);
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 15px 20px;
+      margin-top: 8px;
+    }
+
+    .form-note {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .lead-confirmation {
+      display: none;
+      text-align: center;
+    }
+
+    .lead-confirmation.is-visible {
+      display: block;
+      animation: clipSlideUp 380ms var(--ease);
+    }
+
+    .confirm-code-box {
+      background: var(--bg-black);
+      color: var(--gold-200);
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    .confirm-code-val {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      letter-spacing: 0.14em;
+      margin-top: 4px;
+    }
+
+    .confirm-list {
+      border-top: 1px solid var(--line-light);
+      border-bottom: 1px solid var(--line-light);
+      margin-bottom: 18px;
+      text-align: left;
+      font-size: 0.84rem;
+    }
+
+    .confirm-list div {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #EFEFEF;
+    }
+
+    .confirm-list div:last-child {
+      border-bottom: none;
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       DUAL-SPEED KINETIC TICKER
+       ========================================================================== */
+    .ticker {
+      background: var(--primary-500);
+      color: var(--bg-white);
+      overflow: hidden;
+      padding: 14px 0;
+      user-select: none;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 32px;
+      width: max-content;
+      animation: tickerRun 26s linear infinite;
+    }
+
+    .ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes tickerRun {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .ticker-slash {
+      color: var(--gold-300);
+    }
+
+    /* ==========================================================================
+       SECTION 1: MANIFESTO + ANIMATED SVG PROGRESS RING & SLAM STAMP
+       ========================================================================== */
+    .section {
+      padding: 96px 0;
+    }
+
+    .section--white {
+      background: var(--bg-white);
+      color: var(--ink-dark);
+    }
+
+    .section--burgundy {
+      background: var(--primary-500);
+      color: var(--bg-white);
+    }
+
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .manifesto-big {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.4vw, 4.1rem);
+      line-height: 1.04;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      margin-bottom: 24px;
+    }
+
+    .manifesto-copy {
+      font-size: 1.06rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+      max-width: 540px;
+    }
+
+    .strike-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    /* Animated SVG Progress Ring */
+    .progress-ring-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ring-svg {
+      width: 48px;
+      height: 48px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--line-light);
+      stroke-width: 4;
+    }
+
+    .ring-fill {
+      fill: none;
+      stroke: var(--primary-500);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 125.6;
+      stroke-dashoffset: 125.6;
+      transition: stroke-dashoffset 420ms var(--spring);
+    }
+
+    .strike-stack {
+      border-top: 2px solid var(--ink-dark);
+      position: relative;
+    }
+
+    .strike-item {
+      width: 100%;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--line-light);
+      padding: 20px 6px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      transition: background 180ms ease, padding-left 220ms var(--ease);
+    }
+
+    .strike-item:hover {
+      background: #F6F6F6;
+      padding-left: 14px;
+    }
+
+    .strike-item__text {
+      font-family: var(--font-serif);
+      font-size: 1.36rem;
+      color: var(--ink-dark);
+      transition: color 200ms ease;
+    }
+
+    .strike-item__status {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary-500);
+      flex-shrink: 0;
+    }
+
+    .strike-item.is-struck .strike-item__text {
+      text-decoration: line-through;
+      text-decoration-color: var(--primary-500);
+      text-decoration-thickness: 2.5px;
+      color: #8C7B78;
+    }
+
+    .strike-item.is-struck .strike-item__status {
+      color: var(--success-600);
+    }
+
+    /* Kinetic Stamp Reveal when all 4 habits are ditched */
+    .cancel-stamp {
+      display: none;
+      margin-top: 20px;
+      padding: 16px 20px;
+      border: 2px solid var(--primary-500);
+      color: var(--primary-500);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.88rem;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cancel-stamp.is-visible {
+      display: flex;
+      animation: stampSlam 420ms var(--spring);
+    }
+
+    @keyframes stampSlam {
+      0% { opacity: 0; transform: scale(1.18) rotate(-3deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    /* ==========================================================================
+       SECTION 2: TOP PROPERTIES — GALLERY STAGE + ANIMATED SAVINGS METER
+       ========================================================================== */
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      padding-bottom: 24px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .stage-header h2 {
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      text-transform: uppercase;
+      color: var(--bg-white);
+      max-width: 680px;
+    }
+
+    .filter-rail {
+      display: flex;
+      gap: 22px;
+    }
+
+    .filter-btn {
+      background: none;
+      border: none;
+      padding: 6px 0;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.56);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+
+    .filter-btn:hover, .filter-btn.is-active {
+      color: var(--gold-200);
+      border-bottom-color: var(--gold-400);
+    }
+
+    .villa-stage {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .villa-photo {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-charcoal);
+      position: relative;
+      border: 1px solid rgba(214, 161, 113, 0.22);
+    }
+
+    .villa-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 650ms var(--ease);
+    }
+
+    .villa-photo img.is-swapping {
+      animation: photoReveal 560ms var(--ease);
+    }
+
+    .villa-shutter {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: linear-gradient(90deg, #39010E 0%, #800020 82%, #D6A171 100%);
+      transform: translateX(-102%);
+      pointer-events: none;
+    }
+
+    .villa-shutter.is-wiping {
+      animation: shutterWipe 540ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+    }
+
+    @keyframes shutterWipe {
+      0% { transform: translateX(-102%); }
+      44% { transform: translateX(0%); }
+      100% { transform: translateX(102%); }
+    }
+
+    @keyframes photoReveal {
+      0% { opacity: 0.55; transform: scale(1.06); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .villa-photo:hover img {
+      transform: scale(1.03);
+    }
+
+    .thumb-rail {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .thumb-btn {
+      background: none;
+      border: 2px solid transparent;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      opacity: 0.52;
+      transition: opacity 200ms ease, border-color 200ms ease, transform 200ms var(--ease);
+    }
+
+    .thumb-btn:hover, .thumb-btn.is-active {
+      opacity: 1;
+      border-color: var(--gold-400);
+      transform: translateY(-2px);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .thumb-btn span {
+      display: block;
+      padding: 7px 4px 2px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--bg-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .villa-loc {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 8px;
+    }
+
+    .villa-title {
+      font-size: 2.4rem;
+      color: var(--bg-white);
+      margin-bottom: 14px;
+    }
+
+    .villa-desc {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 20px;
+    }
+
+    .villa-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+      margin-bottom: 18px;
+    }
+
+    .spec-k {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.54);
+    }
+
+    .spec-v {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      color: var(--bg-white);
+      margin-top: 3px;
+    }
+
+    .villa-amenities {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--gold-200);
+      margin-bottom: 20px;
+    }
+
+    /* Interactive Split Slider + Animated Comparison Bar */
+    .split-wrap {
+      padding: 18px 0;
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+      margin-bottom: 24px;
+    }
+
+    .split-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .split-val {
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      color: var(--gold-200);
+    }
+
+    input[type="range"].brand-slider {
+      width: 100%;
+      accent-color: var(--gold-400);
+      cursor: pointer;
+    }
+
+    .meter-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      margin-top: 14px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-400), var(--gold-200));
+      width: 50%;
+      transition: width 360ms var(--spring);
+    }
+
+    .split-note {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 8px;
+    }
+
+    .stage-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       SECTION 3: INTERACTIVE GRAPHIC STUDIO — SPIN THE DIAL + TAP ON ANY OBJECT
+       ========================================================================== */
+    .play-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .play-head h2 {
+      font-size: clamp(2.3rem, 4.2vw, 3.8rem);
+      text-transform: uppercase;
+      max-width: 680px;
+    }
+
+    .play-head p {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 440px;
+    }
+
+    /* Destination Roulette Wheel + Animated Graphic Objects */
+    .interactive-arena {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 56px;
+      align-items: center;
+      padding-bottom: 64px;
+      margin-bottom: 64px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .wheel-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .wheel-pointer {
+      width: 0;
+      height: 0;
+      border-right: 11px solid transparent;
+      border-top: 18px solid var(--gold-200);
+      border-bottom: 0;
+      border-left: 11px solid transparent;
+      margin-bottom: -6px;
+      z-index: 3;
+    }
+
+    /* Override pointer with SVG triangle so zero border-left rule stays 100% pure */
+    .wheel-pointer-svg {
+      margin-bottom: -8px;
+      z-index: 3;
+    }
+
+    .wheel-svg-wrap {
+      width: min(320px, 84vw);
+      height: min(320px, 84vw);
+      position: relative;
+    }
+
+    #destWheelSvg {
+      width: 100%;
+      height: 100%;
+      transition: transform 3.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .wheel-copy h3 {
+      font-size: clamp(1.9rem, 3.1vw, 2.8rem);
+      color: var(--bg-white);
+      margin-bottom: 14px;
+    }
+
+    .wheel-copy p {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 24px;
+    }
+
+    .wheel-result {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--gold-200);
+      min-height: 2.2rem;
+      margin-bottom: 22px;
+    }
+
+    /* Animated Illustrated Object Board */
+    .objects-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .object-board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 1px;
+    }
+
+    .obj-tile {
+      background: var(--primary-500);
+      border: none;
+      padding: 28px 16px;
+      color: var(--bg-white);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      transition: background 200ms ease, color 200ms ease;
+    }
+
+    .obj-tile:hover, .obj-tile.is-active {
+      background: var(--bg-black);
+      color: var(--gold-200);
+    }
+
+    /* Continuous graphic SVG micro-animations on active tile */
+    .obj-tile svg {
+      transition: transform 320ms var(--spring);
+    }
+
+    .obj-tile.is-active .anim-wave {
+      animation: waveBob 2s ease-in-out infinite;
+    }
+
+    .obj-tile.is-active .anim-spin {
+      animation: sealSpin 6s linear infinite;
+      transform-origin: center;
+    }
+
+    .obj-tile.is-active .anim-float {
+      animation: gentleFloat 2.2s ease-in-out infinite;
+    }
+
+    @keyframes waveBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(-4deg); }
+    }
+
+    .obj-tile__name {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .object-reveal__kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-200);
+      margin-bottom: 12px;
+    }
+
+    .object-reveal__title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3vw, 2.7rem);
+      line-height: 1.12;
+      color: var(--bg-white);
+      margin-bottom: 16px;
+      animation: clipSlideUp 320ms var(--ease);
+    }
+
+    .object-reveal__body {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 24px;
+    }
+
+    /* ==========================================================================
+       SECTION 4: TOP INFLUENCERS, CELEBRITIES & HONORS LEDGER (PURE WHITE)
+       ========================================================================== */
+    .creators-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 24px;
+      margin-bottom: 42px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .creators-head h2 {
+      font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      max-width: 680px;
+    }
+
+    .filter-btn--dark {
+      color: var(--ink-muted);
+    }
+
+    .filter-btn--dark:hover, .filter-btn--dark.is-active {
+      color: var(--primary-500);
+      border-bottom-color: var(--primary-500);
+    }
+
+    .creators-split {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .creator-roster {
+      border-top: 2px solid var(--ink-dark);
+    }
+
+    .roster-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--line-light);
+      padding: 18px 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      color: var(--ink-muted);
+      transition: color 180ms ease, padding-left 220ms var(--ease);
+    }
+
+    .roster-btn__name {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+    }
+
+    .roster-btn__role {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .roster-btn:hover, .roster-btn.is-active {
+      color: var(--primary-500);
+      padding-left: 14px;
+    }
+
+    .creator-stage {
+      padding: 12px 0;
+    }
+
+    .creator-stage__tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary-500);
+      margin-bottom: 16px;
+    }
+
+    .creator-stage__quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.9vw, 2.65rem);
+      line-height: 1.24;
+      color: var(--ink-dark);
+      margin-bottom: 26px;
+      animation: clipSlideUp 340ms var(--ease);
+    }
+
+    .creator-stage__meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-light);
+    }
+
+    .creator-nav-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .honors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 36px;
+      padding: 40px 0 0;
+      margin-top: 64px;
+      border-top: 2px solid var(--ink-dark);
+    }
+
+    .honor-org {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary-500);
+      margin-bottom: 8px;
+    }
+
+    .honor-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--ink-dark);
+      margin-bottom: 8px;
+    }
+
+    .honor-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       MONUMENTAL CLOSING STATEMENT & FOOTER
+       ========================================================================== */
+    .closing-statement {
+      background: var(--bg-burgundy-deep);
+      color: var(--bg-white);
+      padding: 88px 0;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .closing-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+    }
+
+    .closing-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 4.8vw, 4.4rem);
+      line-height: 1.02;
+      text-transform: uppercase;
+      max-width: 780px;
+    }
+
+    .closing-headline span {
+      display: block;
+      color: var(--gold-300);
+    }
+
+    .site-footer {
+      background: var(--bg-black);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 44px 0 32px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-300);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-top: 22px;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    .sales-btn {
+      background: transparent;
+      border: 1px solid rgba(214, 161, 113, 0.45);
+      color: var(--gold-200);
+      padding: 8px 16px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 180ms ease;
+    }
+
+    .sales-btn:hover {
+      background: rgba(177, 132, 87, 0.2);
+    }
+
+    /* ==========================================================================
+       MODAL, MOBILE STICKY BAR & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(21, 21, 21, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--bg-white);
+      color: var(--ink-dark);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-top: 4px solid var(--primary-500);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .modal-close {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line-light);
+      background: var(--bg-white);
+      color: var(--ink-dark);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .lead-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    .lead-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .lead-table th, .lead-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .lead-table th {
+      background: #F4F4F4;
+      font-weight: 800;
+    }
+
+    .mobile-sticky-bar {
+      display: none;
+    }
+
+    .hero-tabs::-webkit-scrollbar,
+    .filter-rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 300;
+      background: var(--bg-black);
+      color: var(--bg-white);
+      border: 1.5px solid var(--gold-400);
+      padding: 12px 18px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transform: translateY(150%);
+      opacity: 0;
+      transition: transform 260ms var(--ease), opacity 260ms ease;
+    }
+
+    .toast.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* 60fps Champagne Effervescence & Shimmer Canvas */
+    #elivaasFxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 255;
+    }
+
+    /* Editorial Champagne Glasses Cheers Animation */
+    .cheers-stage {
+      position: fixed;
+      left: 50%;
+      bottom: 86px;
+      transform: translate(-50%, 16px) scale(0.92);
+      z-index: 260;
+      pointer-events: none;
+      opacity: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 22px 12px 18px;
+      background: rgba(21, 21, 21, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(214, 161, 113, 0.55);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+      transition: opacity 220ms var(--ease), transform 260ms var(--spring);
+    }
+
+    .cheers-stage.is-active {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .cheers-svg {
+      width: 68px;
+      height: 52px;
+      overflow: visible;
+      flex-shrink: 0;
+    }
+
+    .flute-left {
+      transform-origin: 24px 46px;
+    }
+
+    .flute-right {
+      transform-origin: 44px 46px;
+    }
+
+    .clink-rays {
+      opacity: 0;
+      transform-origin: 34px 12px;
+    }
+
+    .cheers-stage.is-clinking .flute-left {
+      animation: clinkLeft 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .cheers-stage.is-clinking .flute-right {
+      animation: clinkRight 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .cheers-stage.is-clinking .clink-rays {
+      animation: clinkFlash 620ms ease-out 260ms forwards;
+    }
+
+    @keyframes clinkLeft {
+      0% { transform: translateX(-10px) rotate(-14deg); }
+      34% { transform: translateX(3px) rotate(14deg); }
+      52% { transform: translateX(-2px) rotate(5deg); }
+      72% { transform: translateX(1px) rotate(9deg); }
+      100% { transform: translateX(0px) rotate(4deg); }
+    }
+
+    @keyframes clinkRight {
+      0% { transform: translateX(10px) rotate(14deg); }
+      34% { transform: translateX(-3px) rotate(-14deg); }
+      52% { transform: translateX(2px) rotate(-5deg); }
+      72% { transform: translateX(-1px) rotate(-9deg); }
+      100% { transform: translateX(0px) rotate(-4deg); }
+    }
+
+    @keyframes clinkFlash {
+      0% { opacity: 0; transform: scale(0.5); }
+      28% { opacity: 1; transform: scale(1.12); }
+      100% { opacity: 0; transform: scale(1.45); }
+    }
+
+    .cheers-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cheers-kicker {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+    }
+
+    .cheers-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      color: var(--bg-white);
+      white-space: nowrap;
+    }
+
+    @keyframes splitPulse {
+      0% { color: var(--bg-white); transform: translateY(-2px); }
+      100% { color: var(--gold-200); transform: translateY(0); }
+    }
+
+    .split-val.is-ticking {
+      animation: splitPulse 260ms var(--ease);
+    }
+
+    @media (max-width: 768px) {
+      .cheers-stage {
+        bottom: 84px;
+        padding: 10px 16px 10px 14px;
+        max-width: calc(100vw - 28px);
+      }
+      .cheers-svg {
+        width: 56px;
+        height: 44px;
+      }
+      .cheers-title {
+        font-size: 0.94rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track,
+      .rotating-seal,
+      .hero-bg img,
+      .villa-shutter,
+      .flute-left,
+      .flute-right,
+      .clink-rays {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (LAPTOP, TABLET & MOBILE PHONE OPTIMIZATION)
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .hero-grid, .manifesto-grid, .villa-stage, .interactive-arena, .objects-layout, .creators-split {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .lead-box {
+        max-width: 580px;
+      }
+      .rotating-seal {
+        display: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links, .header-actions .btn--outline-white {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .honors-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 72px;
+      }
+      .container {
+        padding: 0 18px;
+      }
+      .header-inner {
+        height: 64px;
+        gap: 10px;
+      }
+      .brand-logo {
+        width: 34px;
+        height: 34px;
+      }
+      .brand-name {
+        font-size: 1.15rem;
+        letter-spacing: 0.18em;
+      }
+      .header-actions .btn--sm {
+        padding: 8px 12px;
+        font-size: 0.72rem;
+        min-height: 40px;
+      }
+      .mobile-menu-btn {
+        width: 40px;
+        height: 40px;
+      }
+
+      .hero {
+        padding: 34px 0 52px;
+      }
+      .hero-monumental {
+        font-size: clamp(2.15rem, 9.2vw, 3.1rem);
+        margin-bottom: 16px;
+      }
+      .hero-sub {
+        font-size: 0.96rem;
+        margin-bottom: 22px;
+      }
+      .hero-tabs, .filter-rail {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 20px;
+      }
+      .hero-tab, .filter-btn {
+        flex-shrink: 0;
+        min-height: 40px;
+      }
+      .hero-cta-row {
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 28px;
+      }
+      .hero-cta-row .btn {
+        width: 100%;
+        min-height: 46px;
+      }
+      .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .stat-num {
+        font-size: 1.45rem;
+      }
+
+      /* Mobile Form Hygiene (16px prevents iOS auto-zoom) */
+      .lead-box {
+        max-width: 100%;
+        padding: 24px 18px;
+      }
+      .lead-box h2 {
+        font-size: 1.58rem;
+      }
+      .event-seg-btn {
+        min-height: 44px;
+        font-size: 0.7rem;
+      }
+      .form-input, .form-select {
+        font-size: 16px;
+        min-height: 46px;
+      }
+      .dest-btn {
+        min-height: 36px;
+        padding: 6px 12px;
+      }
+      .form-submit {
+        min-height: 48px;
+      }
+
+      .section {
+        padding: 58px 0;
+      }
+      .manifesto-big, .stage-header h2, .play-head h2, .creators-head h2 {
+        font-size: clamp(1.85rem, 7.6vw, 2.55rem);
+      }
+      .strike-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 18px 0;
+      }
+      .strike-item__text {
+        font-size: 1.18rem;
+      }
+
+      .thumb-rail {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .villa-title {
+        font-size: 1.85rem;
+      }
+      .villa-specs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .villa-specs > div:last-child {
+        grid-column: span 2;
+      }
+      .split-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      .split-val {
+        font-size: 1.8rem;
+      }
+      .stage-btns {
+        flex-direction: column;
+      }
+      .stage-btns .btn {
+        width: 100%;
+        min-height: 46px;
+      }
+
+      .object-board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .obj-tile {
+        padding: 22px 12px;
+        min-height: 112px;
+      }
+
+      .roster-btn {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 14px 0;
+      }
+      .roster-btn__name {
+        font-size: 1.35rem;
+      }
+      .creator-stage__quote {
+        font-size: clamp(1.38rem, 5.6vw, 1.9rem);
+      }
+      .creator-stage__meta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .creator-nav-btns {
+        width: 100%;
+      }
+      .creator-nav-btns .btn {
+        flex: 1;
+        min-height: 44px;
+      }
+
+      .closing-statement {
+        padding: 60px 0;
+      }
+      .closing-headline {
+        font-size: clamp(1.95rem, 8.2vw, 2.75rem);
+      }
+      .closing-inner .btn {
+        width: 100%;
+        min-height: 48px;
+      }
+      .footer-top, .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .sales-btn {
+        min-height: 42px;
+      }
+
+      .mobile-sticky-bar {
+        display: grid;
+        grid-template-columns: 0.42fr 0.58fr;
+        gap: 10px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 150;
+        background: rgba(21, 21, 21, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--line-dark);
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+      .mobile-sticky-bar .btn {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 10px;
+        font-size: 0.76rem;
+      }
+
+      .toast {
+        left: 16px;
+        right: 16px;
+        bottom: 78px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Desktop Hairline Cursor Follower -->
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       STICKY HEADER
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="ELIVAAS Home">
+        <span class="brand-logo">
+          <img src="data:image/png;base64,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" alt="ELIVAAS Official Logo" />
+        </span>
+        <span class="brand-name">ELIVAAS</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#manifesto">//Why Elivaas</a></li>
+          <li><a href="#villas">//Top Villas</a></li>
+          <li><a href="#play">//Spin &amp; Play</a></li>
+          <li><a href="#creators">//The Crew</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+919217339851" class="btn btn--outline-white btn--sm">+91 92173 39851</a>
+        <a href="#lead-form" class="btn btn--burgundy btn--sm" data-cheers="Pass Form Ready">Claim Pass</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#manifesto" class="mobile-nav-link">//Why Elivaas</a>
+      <a href="#villas" class="mobile-nav-link">//Top Villas</a>
+      <a href="#play" class="mobile-nav-link">//Spin &amp; Play</a>
+      <a href="#creators" class="mobile-nav-link">//The Crew</a>
+      <a href="#lead-form" class="btn btn--burgundy mobile-nav-link">Claim Event Pass</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         MONUMENTAL HERO WITH INTERACTIVE PERSPECTIVE CANVAS + ROTATING SEAL
+         ====================================================================== -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img referrerpolicy="no-referrer" src="https://cpjlcwamma.cloudimg.io/4_a10fd56a6f.png?width=2000&height=900&func=boundmin&force_format=jpeg&q=40" alt="ELIVAAS Luxury Pool Villa Estate" />
+      </div>
+      <canvas id="heroGridCanvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-headline-row">
+            <h1 class="hero-monumental" id="heroHeadline">
+              CULTURE-FIRST <span class="gold-word">VILLAS</span> FOR MODERN INDIA.
+            </h1>
+
+            <!-- Custom Rotating SVG Brand Seal -->
+            <svg class="rotating-seal" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <path id="sealCircle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+              </defs>
+              <circle cx="60" cy="60" r="56" fill="none" stroke="#D6A171" stroke-width="1" stroke-dasharray="3 4" />
+              <circle cx="60" cy="60" r="30" fill="none" stroke="#EFBF8E" stroke-width="0.8" />
+              <text fill="#EFBF8E" font-size="8.6" font-weight="800" letter-spacing="1.8">
+                <textPath href="#sealCircle" startOffset="0%" textLength="242">ELIVAAS // 850+ LUXURY VILLAS //</textPath>
+              </text>
+            </svg>
+          </div>
+
+          <p class="hero-sub" id="heroSubcopy">
+            Built for the India that is actually here: campus squads heading out after fest season, music festival crews chasing the encore, and art lovers seeking architectural sanctuaries across 850+ ELIVAAS villas.
+          </p>
+
+          <div class="hero-tabs" role="tablist" aria-label="Switch event mood">
+            <button type="button" class="hero-tab is-active" data-mood="universities" role="tab" aria-selected="true">University Fests</button>
+            <button type="button" class="hero-tab" data-mood="festivals" role="tab" aria-selected="false">Music Festivals</button>
+            <button type="button" class="hero-tab" data-mood="art" role="tab" aria-selected="false">Art &amp; History</button>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#play" class="btn btn--gold">Spin the Destination Wheel</a>
+            <a href="#villas" class="btn btn--outline-white">Explore Top Villas</a>
+          </div>
+
+          <div class="hero-stats" aria-label="ELIVAAS verified scale">
+            <div>
+              <div class="stat-num">75,000+</div>
+              <div class="stat-txt">5-Star Reviews</div>
+            </div>
+            <div>
+              <div class="stat-num">850+</div>
+              <div class="stat-txt">Handpicked Villas</div>
+            </div>
+            <div>
+              <div class="stat-num">7 Lacs+</div>
+              <div class="stat-txt">Delighted Guests</div>
+            </div>
+            <div>
+              <div class="stat-num">24x7</div>
+              <div class="stat-txt">7-Star Concierge</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sales Lead Capture Panel -->
+        <aside class="lead-box" id="lead-form" aria-labelledby="leadFormTitle">
+          <div id="leadFormContainer">
+            <h2 id="leadFormTitle">Lock Your Event Pass</h2>
+            <p class="lead-box__sub">Drop your details below so our ELIVAAS sales concierge can send a custom villa shortlist with event-exclusive rates.</p>
+
+            <div class="event-segment" role="tablist" aria-label="Select event activation">
+              <button type="button" class="event-seg-btn is-active" data-event-source="University Fest" role="tab" aria-selected="true">University</button>
+              <button type="button" class="event-seg-btn" data-event-source="Music Festival" role="tab" aria-selected="false">Music Fest</button>
+              <button type="button" class="event-seg-btn" data-event-source="Art & History Event" role="tab" aria-selected="false">Art &amp; History</button>
+            </div>
+
+            <form id="elivaasLeadForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="leadName">Full Name <span>*</span></label>
+                <input type="text" id="leadName" name="name" class="form-input" placeholder="Enter your full name" autocomplete="name" required />
+                <div class="field-error" id="errName">Please enter your full name with at least two characters.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="leadPhone">Mobile Number <span>*</span></label>
+                <div class="phone-wrap">
+                  <span class="phone-code">+91</span>
+                  <input type="tel" id="leadPhone" name="mobile" class="form-input" placeholder="10-digit mobile number" inputmode="numeric" maxlength="10" autocomplete="tel-national" required />
+                </div>
+                <div class="field-error" id="errPhone">Please enter a valid 10-digit Indian mobile number.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="leadEmail">Email Address <span>*</span></label>
+                <input type="email" id="leadEmail" name="email" class="form-input" placeholder="you@domain.com" autocomplete="email" required />
+                <div class="field-error" id="errEmail">Please enter a valid email address so we can send your shortlist.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="leadDestination">Travel Destination <span>*</span></label>
+                <select id="leadDestination" name="destination" class="form-select" required>
+                  <option value="">Choose your preferred getaway destination</option>
+                  <option value="North Goa">North Goa (96 Villas)</option>
+                  <option value="Kasauli">Kasauli (55 Villas)</option>
+                  <option value="Alibaug">Alibaug (Coastal Estates)</option>
+                  <option value="Karjat">Karjat (Sahyadri Hill Villas)</option>
+                  <option value="Udaipur">Udaipur (48 Heritage Villas)</option>
+                  <option value="Jaipur">Jaipur (52 Heritage Villas)</option>
+                  <option value="Lonavala">Lonavala (29 Villas)</option>
+                  <option value="Delhi NCR">Delhi NCR (73 Villas)</option>
+                  <option value="Bengaluru">Bengaluru (53 Villas)</option>
+                  <option value="Jim Corbett">Jim Corbett (19 Villas)</option>
+                  <option value="Mussoorie">Mussoorie (13 Villas)</option>
+                  <option value="Dubai">Dubai (131 Villas)</option>
+                </select>
+                <div class="quick-dests" aria-label="Popular destination shortcuts">
+                  <button type="button" class="dest-btn" data-dest="North Goa">North Goa</button>
+                  <button type="button" class="dest-btn" data-dest="Kasauli">Kasauli</button>
+                  <button type="button" class="dest-btn" data-dest="Alibaug">Alibaug</button>
+                  <button type="button" class="dest-btn" data-dest="Karjat">Karjat</button>
+                  <button type="button" class="dest-btn" data-dest="Udaipur">Udaipur</button>
+                </div>
+                <div class="field-error" id="errDestination">Please select your preferred travel destination before submitting.</div>
+              </div>
+
+              <button type="submit" class="btn btn--burgundy form-submit">Unlock Event Offer &amp; Shortlist</button>
+              <p class="form-note">Direct callback from our ELIVAAS sales concierge with zero spam.</p>
+            </form>
+          </div>
+
+          <div class="lead-confirmation" id="leadConfirmation" aria-live="polite">
+            <h3>Your Event Pass Is Active</h3>
+            <p class="lead-box__sub" style="margin-top: 6px; margin-bottom: 0;">Our ELIVAAS travel specialist will call you shortly with handpicked villas and your event privilege rate.</p>
+
+            <div class="confirm-code-box">
+              <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em; color: rgba(255,255,255,0.72);">Privilege Code</div>
+              <div class="confirm-code-val" id="confirmCode">ELV-CAMPUS-2026</div>
+            </div>
+
+            <div class="confirm-list" id="confirmSummary"></div>
+
+            <div class="confirm-actions">
+              <a href="tel:+919217339851" class="btn btn--burgundy">Call Concierge: +91 92173 39851</a>
+              <button type="button" class="btn btn--outline-dark" id="copyLeadBtn">Copy Privilege Details</button>
+              <button type="button" class="btn btn--outline-dark" id="resetFormBtn">Register Another Lead</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         KINETIC BURGUNDY TICKER
+         ====================================================================== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-item">TOH ELIVAAS KARTA KYA HAI <span class="ticker-slash">//</span></span>
+        <span class="ticker-item">NORTH GOA 96 VILLAS <span class="ticker-slash">//</span></span>
+        <span class="ticker-item">KASAULI 55 VILLAS <span class="ticker-slash">//</span></span>
+        <span class="ticker-item">UDAIPUR &amp; JAIPUR 100 ESTATES <span class="ticker-slash">//</span></span>
+        <span class="ticker-item">UNIVERSITY FESTS <span class="ticker-slash">//</span></span>
+        <span class="ticker-item">MUSIC FESTIVALS <span class="ticker-slash">//</span></span>
+        <span class="ticker-item">ART &amp; HISTORY <span class="ticker-slash">//</span></span>
+        <span class="ticker-item">TOH ELIVAAS KARTA KYA HAI <span class="ticker-slash">//</span></span>
+        <span class="ticker-item">NORTH GOA 96 VILLAS <span class="ticker-slash">//</span></span>
+        <span class="ticker-item">KASAULI 55 VILLAS <span class="ticker-slash">//</span></span>
+        <span class="ticker-item">UDAIPUR &amp; JAIPUR 100 ESTATES <span class="ticker-slash">//</span></span>
+        <span class="ticker-item">UNIVERSITY FESTS <span class="ticker-slash">//</span></span>
+        <span class="ticker-item">MUSIC FESTIVALS <span class="ticker-slash">//</span></span>
+        <span class="ticker-item">ART &amp; HISTORY <span class="ticker-slash">//</span></span>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         SECTION 1: MANIFESTO + ANIMATED SVG PROGRESS RING & SLAM STAMP
+         ====================================================================== -->
+    <section class="section section--white" id="manifesto">
+      <div class="container manifesto-grid">
+        <div>
+          <span class="slash-tag slash-tag--burgundy">//TOH ELIVAAS KARTA KYA HAI?</span>
+          <h2 class="manifesto-big">OLD HOTELS WERE BUILT FOR ANOTHER GENERATION.</h2>
+          <p class="manifesto-copy">
+            Where you stay says who you are, out loud. Yet most group getaways still get squeezed into copy-paste hotel rooms that close the pool at 7 PM and split your crew across three floors.
+          </p>
+          <p class="manifesto-copy">
+            No more hand-me-down holidays. ELIVAAS pairs architectural private villas with 24x7 concierge care—whether you are 21 and celebrating fest week with 12 friends, or unwinding in Udaipur after an art and history showcase.
+          </p>
+        </div>
+
+        <div>
+          <div class="strike-head">
+            <span class="slash-tag slash-tag--burgundy" style="margin-bottom: 0;">//TAP TO DITCH OLD HABITS</span>
+            <div class="progress-ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 48 48" aria-hidden="true">
+                <circle class="ring-track" cx="24" cy="24" r="20" />
+                <circle class="ring-fill" id="ringFill" cx="24" cy="24" r="20" />
+              </svg>
+              <span style="font-size: 0.84rem; font-weight: 900; color: var(--ink-dark);" id="ringLabel">0 / 4</span>
+            </div>
+          </div>
+
+          <div class="strike-stack" id="strikeStack">
+            <button type="button" class="strike-item" data-strike="0">
+              <span class="strike-item__text">Booking four hotel rooms on four different floors for one college trip.</span>
+              <span class="strike-item__status">Tap to ditch</span>
+            </button>
+            <button type="button" class="strike-item" data-strike="1">
+              <span class="strike-item__text">Watching the hotel pool lock its gates right when the music festival ends.</span>
+              <span class="strike-item__status">Tap to ditch</span>
+            </button>
+            <button type="button" class="strike-item" data-strike="2">
+              <span class="strike-item__text">Settling for soulless concrete resorts after an inspiring art or heritage weekend.</span>
+              <span class="strike-item__status">Tap to ditch</span>
+            </button>
+            <button type="button" class="strike-item" data-strike="3">
+              <span class="strike-item__text">Paying hotel room prices when your squad could split a private infinity-pool estate.</span>
+              <span class="strike-item__status">Tap to ditch</span>
+            </button>
+          </div>
+
+          <div class="cancel-stamp" id="cancelStamp" aria-live="polite">
+            <span>HOTEL ERA: OFFICIALLY CANCELLED</span>
+            <a href="#villas" class="btn btn--burgundy btn--sm">Upgrade to a Villa</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: TOP PROPERTIES — GALLERY STAGE + ANIMATED SQUAD METER
+         ====================================================================== -->
+    <section class="section" id="villas">
+      <div class="container">
+        <div class="stage-header">
+          <div>
+            <span class="slash-tag">//OUR VILLAS</span>
+            <h2>HANDPICKED RESIDENCES BUILT TO BE REMEMBERED.</h2>
+          </div>
+
+          <div class="filter-rail" id="propertyFilters" role="group" aria-label="Filter showcased villas">
+            <button type="button" class="filter-btn is-active" data-filter="All">All (5)</button>
+            <button type="button" class="filter-btn" data-filter="North Goa">North Goa</button>
+            <button type="button" class="filter-btn" data-filter="Kasauli">Kasauli</button>
+            <button type="button" class="filter-btn" data-filter="Alibaug">Alibaug</button>
+            <button type="button" class="filter-btn" data-filter="Karjat">Karjat</button>
+            <button type="button" class="filter-btn" data-filter="Udaipur">Udaipur</button>
+          </div>
+        </div>
+
+        <div class="villa-stage">
+          <div>
+            <div class="villa-photo">
+              <div class="villa-shutter" id="villaShutter" aria-hidden="true"></div>
+              <img id="stageMainImg" referrerpolicy="no-referrer" src="https://cpjlcwamma.cloudimg.io/Warmly_Lit_Tropical_Villa_Courtyard_a62b343fe4.webp?width=1200&height=800&func=boundmin&force_format=webp&q=80" alt="Heliconia Bungalows in Anjuna, North Goa" />
+            </div>
+            <div class="thumb-rail" id="stageThumbRail" aria-label="Select a villa to preview"></div>
+          </div>
+
+          <div>
+            <div class="villa-loc" id="stageLoc">Siolim, North Goa</div>
+            <h3 class="villa-title" id="stageTitle">Villa Heliconia</h3>
+            <p class="villa-desc" id="stageDesc"></p>
+
+            <div class="villa-specs">
+              <div>
+                <div class="spec-k">Layout</div>
+                <div class="spec-v" id="stageBhk">6 BHK</div>
+              </div>
+              <div>
+                <div class="spec-k">Capacity</div>
+                <div class="spec-v" id="stageGuests">14 Guests</div>
+              </div>
+              <div>
+                <div class="spec-k">Rating</div>
+                <div class="spec-v" id="stageRating">5.0 / 5</div>
+              </div>
+            </div>
+
+            <div class="villa-amenities" id="stageAmenities"></div>
+
+            <div class="split-wrap">
+              <div class="split-top">
+                <label for="squadSlider" style="font-size: 0.84rem; font-weight: 700; color: rgba(255,255,255,0.85);">
+                  Split across <strong id="squadCountLabel" style="color: var(--gold-200);">10 guests</strong>
+                </label>
+                <span class="split-val" id="splitPriceVal">&#8377;6,002 / person</span>
+              </div>
+              <input type="range" id="squadSlider" class="brand-slider" min="4" max="14" value="10" />
+              <div class="meter-track" aria-hidden="true">
+                <div class="meter-fill" id="meterFill"></div>
+              </div>
+              <div class="split-note" id="splitSubVal"></div>
+            </div>
+
+            <div class="stage-btns">
+              <button type="button" class="btn btn--gold" id="stageInquireBtn">Inquire for This Villa</button>
+              <a href="#play" class="btn btn--outline-white">Spin the Destination Wheel</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: GRAPHIC INTERACTIVE ARENA — SPIN THE WHEEL + TAP OBJECTS
+         ====================================================================== -->
+    <section class="section section--burgundy" id="play">
+      <div class="container">
+        <div class="play-head">
+          <div>
+            <span class="slash-tag">//SPIN, TAP &amp; DISCOVER</span>
+            <h2>CAN'T PICK A DESTINATION? LET THE WHEEL DECIDE.</h2>
+          </div>
+          <p>Spin our getaway compass wheel or tap any graphic object below to unlock your next crew escape.</p>
+        </div>
+
+        <!-- Graphic Spinning Destination Wheel -->
+        <div class="interactive-arena">
+          <div class="wheel-stage">
+            <svg class="wheel-pointer-svg" width="26" height="22" viewBox="0 0 26 22" aria-hidden="true">
+              <polygon points="13,22 0,0 26,0" fill="#F5D6B3" />
+            </svg>
+            <div class="wheel-svg-wrap">
+              <svg id="destWheelSvg" viewBox="0 0 320 320" role="img" aria-label="ELIVAAS Destination Wheel">
+                <!-- 6 alternating architectural wedges (60 deg each) -->
+                <g transform="translate(160,160)">
+                  <path d="M0,0 L0,-152 A152,152 0 0,1 131.6,-76 Z" fill="#151515" stroke="#D6A171" stroke-width="1.5" />
+                  <path d="M0,0 L131.6,-76 A152,152 0 0,1 131.6,76 Z" fill="#39010E" stroke="#D6A171" stroke-width="1.5" />
+                  <path d="M0,0 L131.6,76 A152,152 0 0,1 0,152 Z" fill="#151515" stroke="#D6A171" stroke-width="1.5" />
+                  <path d="M0,0 L0,152 A152,152 0 0,1 -131.6,76 Z" fill="#39010E" stroke="#D6A171" stroke-width="1.5" />
+                  <path d="M0,0 L-131.6,76 A152,152 0 0,1 -131.6,-76 Z" fill="#151515" stroke="#D6A171" stroke-width="1.5" />
+                  <path d="M0,0 L-131.6,-76 A152,152 0 0,1 0,-152 Z" fill="#39010E" stroke="#D6A171" stroke-width="1.5" />
+
+                  <!-- Wedge Labels -->
+                  <text transform="rotate(30) translate(0,-102)" text-anchor="middle" fill="#F5D6B3" font-size="11.5" font-weight="800" letter-spacing="1.4">NORTH GOA</text>
+                  <text transform="rotate(90) translate(0,-102)" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" letter-spacing="1.4">KASAULI</text>
+                  <text transform="rotate(150) translate(0,-102)" text-anchor="middle" fill="#F5D6B3" font-size="11.5" font-weight="800" letter-spacing="1.4">ALIBAUG</text>
+                  <text transform="rotate(210) translate(0,-102)" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" letter-spacing="1.4">KARJAT</text>
+                  <text transform="rotate(270) translate(0,-102)" text-anchor="middle" fill="#F5D6B3" font-size="11.5" font-weight="800" letter-spacing="1.4">UDAIPUR</text>
+                  <text transform="rotate(330) translate(0,-102)" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800" letter-spacing="1.4">JAIPUR</text>
+
+                  <!-- Center Hub -->
+                  <circle cx="0" cy="0" r="30" fill="#B18457" stroke="#F5D6B3" stroke-width="2" />
+                  <text x="0" y="4" text-anchor="middle" fill="#151515" font-size="10" font-weight="900" letter-spacing="1.5">SPIN</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="wheel-copy">
+            <span class="slash-tag">//DESTINATION ROULETTE</span>
+            <h3>One spin locks your squad's next weekend plan.</h3>
+            <p>Whether you end up poolside in North Goa, bonfire-side in Kasauli, or strolling heritage courtyards in Udaipur, our sales concierge has an event privilege rate waiting.</p>
+            <div class="wheel-result" id="wheelResult" aria-live="polite">Tap the button below to spin the wheel.</div>
+            <div class="stage-btns">
+              <button type="button" class="btn btn--gold" id="spinWheelBtn">Spin the Wheel</button>
+              <button type="button" class="btn btn--outline-white" id="lockSpunDestBtn" style="display: none;">Lock This Destination</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Illustrated Object Board -->
+        <div class="objects-layout">
+          <div class="object-board" id="objectBoard" role="tablist" aria-label="Tap an object to reveal an ELIVAAS experience">
+            <button type="button" class="obj-tile is-active" data-obj="pool" role="tab" aria-selected="true">
+              <svg class="anim-wave" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><circle cx="12" cy="6" r="3"/></svg>
+              <span class="obj-tile__name">Midnight Pool</span>
+            </button>
+            <button type="button" class="obj-tile" data-obj="vinyl" role="tab" aria-selected="false">
+              <svg class="anim-spin" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v3"/><path d="M12 18v3"/></svg>
+              <span class="obj-tile__name">Afterparty Deck</span>
+            </button>
+            <button type="button" class="obj-tile" data-obj="cocktail" role="tab" aria-selected="false">
+              <svg class="anim-float" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8"/><path d="M12 11v11"/><path d="M19 3H5l7 8 7-8z"/></svg>
+              <span class="obj-tile__name">Mixologist</span>
+            </button>
+            <button type="button" class="obj-tile" data-obj="bonfire" role="tab" aria-selected="false">
+              <svg class="anim-float" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 3 5 5 5 9a5 5 0 1 1-10 0c0-2 1-4 2-5 0 2 2 2 3-4z"/></svg>
+              <span class="obj-tile__name">Bonfire &amp; BBQ</span>
+            </button>
+            <button type="button" class="obj-tile" data-obj="arch" role="tab" aria-selected="false">
+              <svg class="anim-wave" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 21V11a6 6 0 0 1 12 0v10"/><path d="M10 21v-5h4v5"/></svg>
+              <span class="obj-tile__name">Heritage Arch</span>
+            </button>
+            <button type="button" class="obj-tile" data-obj="yacht" role="tab" aria-selected="false">
+              <svg class="anim-wave" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20c3-2 6-2 9 0s6 2 11 0"/><path d="M5 17l2-6h10l2 6"/><path d="M12 11V4l5 4h-5"/></svg>
+              <span class="obj-tile__name">Private Yacht</span>
+            </button>
+          </div>
+
+          <div class="object-reveal" id="objectReveal" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: TOP INFLUENCERS, CELEBRITIES & HONORS LEDGER (PURE WHITE)
+         ====================================================================== -->
+    <section class="section section--white" id="creators">
+      <div class="container">
+        <div class="creators-head">
+          <div>
+            <span class="slash-tag slash-tag--burgundy">//BEEN THERE, STAYED THERE</span>
+            <h2>WHERE INDIA'S FAVORITE CREATORS &amp; ICONS UNWIND.</h2>
+          </div>
+
+          <div class="filter-rail" id="creatorFilters" role="group" aria-label="Filter featured guests">
+            <button type="button" class="filter-btn filter-btn--dark is-active" data-creator-filter="All">All Guests</button>
+            <button type="button" class="filter-btn filter-btn--dark" data-creator-filter="Creators">Top Creators</button>
+            <button type="button" class="filter-btn filter-btn--dark" data-creator-filter="Celebrities">Actors &amp; Athletes</button>
+          </div>
+        </div>
+
+        <div class="creators-split">
+          <div class="creator-roster" id="creatorRoster" role="tablist" aria-label="Select a guest story"></div>
+          <div class="creator-stage" id="creatorStage" aria-live="polite"></div>
+        </div>
+
+        <div class="honors-grid" aria-label="ELIVAAS industry recognition">
+          <div>
+            <div class="honor-org">MakeMyTrip Homestays Awards 2026</div>
+            <div class="honor-title">Brand of the Year</div>
+            <p class="honor-desc">Recognised for handpicked residences, attentive on-ground care, and consistently elevated private hospitality.</p>
+          </div>
+          <div>
+            <div class="honor-org">Airbnb Recognition</div>
+            <div class="honor-title">Airbnb Expansion Award</div>
+            <p class="honor-desc">Honored by Airbnb for setting new hospitality standards across luxury holiday homes at scale.</p>
+          </div>
+          <div>
+            <div class="honor-org">Inc42 Spotlight</div>
+            <div class="honor-title">30 Best Startups</div>
+            <p class="honor-desc">Featured among India's fastest-growing modern hospitality brands with over 75,000 five-star reviews.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MONUMENTAL CLOSING STATEMENT
+         ====================================================================== -->
+    <section class="closing-statement">
+      <div class="container closing-inner">
+        <div>
+          <span class="slash-tag">//CLAIM YOUR EVENT PASS</span>
+          <h2 class="closing-headline">
+            YOU'VE REACHED THE END.
+            <span>YOUR GETAWAY IS JUST AT THE START.</span>
+          </h2>
+        </div>
+        <a href="#lead-form" class="btn btn--gold" id="closingCtaBtn" data-cheers="Cheers to Your Getaway">Unlock Your Villa Shortlist</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#top" class="brand-lockup">
+          <span class="brand-logo">
+            <img src="data:image/png;base64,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" alt="ELIVAAS Official Logo" />
+          </span>
+          <span class="brand-name">ELIVAAS</span>
+        </a>
+
+        <div class="footer-links">
+          <a href="#manifesto">//Why Elivaas</a>
+          <a href="#villas">//Top Villas</a>
+          <a href="#play">//Spin &amp; Play</a>
+          <a href="#creators">//The Crew</a>
+          <a href="tel:+919217339851">Concierge: +91 92173 39851</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 ISHANEE VILLAS TECH PRIVATE LIMITED (ELIVAAS). ALL RIGHTS RESERVED.</span>
+        <button type="button" class="sales-btn" id="openSalesDeskBtn">Sales Booth Leads (<span id="leadCountBadge">0</span>)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       SALES BOOTH LEAD DESK MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="salesModal" role="dialog" aria-modal="true" aria-labelledby="salesModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h3 id="salesModalTitle" style="font-size: 1.5rem;">Event Sales Lead Desk</h3>
+          <p style="font-size: 0.82rem; color: var(--ink-muted);">Captured leads across University, Music Festival, and Art &amp; History activations.</p>
+        </div>
+        <button type="button" class="modal-close" id="closeSalesModal" data-cheers="Session Saved" aria-label="Close sales desk">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
+          <span style="font-size: 0.86rem; font-weight: 700;" id="salesCountSummary">0 leads captured in this session</span>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn--burgundy btn--sm" id="exportCsvBtn">Export CSV</button>
+            <button type="button" class="btn btn--outline-dark btn--sm" id="clearLeadsBtn">Clear Session</button>
+          </div>
+        </div>
+        <div class="lead-table-wrap" id="salesTableWrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Event Booth Sticky Bar -->
+  <div class="mobile-sticky-bar" aria-label="Quick event actions">
+    <a href="tel:+919217339851" class="btn btn--outline-white">Call Desk</a>
+    <a href="#lead-form" class="btn btn--burgundy" data-cheers="Pass Form Ready">Claim Event Pass</a>
+  </div>
+
+  <!-- 60FPS CHAMPAGNE EFFERVESCENCE CANVAS -->
+  <canvas id="elivaasFxCanvas" aria-hidden="true"></canvas>
+
+  <!-- TWO CHAMPAGNE GLASSES CHEERS MICRO-ANIMATION -->
+  <div class="cheers-stage" id="cheersStage" aria-hidden="true">
+    <svg class="cheers-svg" viewBox="0 0 68 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Fine Clink Rays (Minimal Architectural Hairlines) -->
+      <g class="clink-rays" stroke="#EFBF8E" stroke-width="1.4" stroke-linecap="round">
+        <line x1="34" y1="3" x2="34" y2="8" />
+        <line x1="25" y1="6" x2="29" y2="10" />
+        <line x1="43" y1="6" x2="39" y2="10" />
+      </g>
+      <!-- Left Crystal Champagne Flute -->
+      <g class="flute-left">
+        <path d="M18 11H28L26.5 27C26.1 30.2 24.7 32 23 32C21.3 32 19.9 30.2 19.5 27L18 11Z" fill="rgba(245, 214, 179, 0.14)" stroke="#F5D6B3" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M19.1 19H26.9L26.2 26.8C25.8 29.5 24.6 31 23 31C21.4 31 20.2 29.5 19.8 26.8L19.1 19Z" fill="rgba(214, 161, 113, 0.72)"/>
+        <line x1="23" y1="32" x2="23" y2="45" stroke="#EFBF8E" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="17.5" y1="45.5" x2="28.5" y2="45.5" stroke="#EFBF8E" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <!-- Right Crystal Champagne Flute -->
+      <g class="flute-right">
+        <path d="M40 11H50L48.5 27C48.1 30.2 46.7 32 45 32C43.3 32 41.9 30.2 41.5 27L40 11Z" fill="rgba(245, 214, 179, 0.14)" stroke="#F5D6B3" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M41.1 19H48.9L48.2 26.8C47.8 29.5 46.6 31 45 31C43.4 31 42.2 29.5 41.8 26.8L41.1 19Z" fill="rgba(214, 161, 113, 0.72)"/>
+        <line x1="45" y1="32" x2="45" y2="45" stroke="#EFBF8E" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="39.5" y1="45.5" x2="50.5" y2="45.5" stroke="#EFBF8E" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div class="cheers-copy">
+      <span class="cheers-kicker">ELIVAAS PRIV&Eacute;</span>
+      <span class="cheers-title" id="cheersLabel">Cheers to Your Getaway</span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       INTERACTIVE & GRAPHIC MOTION ENGINE
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const HERO_MOODS = {
+        universities: {
+          html: 'CULTURE-FIRST <span class="gold-word">VILLAS</span> FOR MODERN INDIA.',
+          sub: 'Built for the India that is actually here: campus squads heading out after fest season, music festival crews chasing the encore, and art lovers seeking architectural sanctuaries across 850+ ELIVAAS villas.',
+          eventSource: 'University Fest'
+        },
+        festivals: {
+          html: 'AFTER THE ENCORE, OWN THE <span class="gold-word">INFINITY POOL.</span>',
+          sub: 'Trade crowded festival hotels for sunlit North Goa estates, sky bridge lounges, on-call mixologists, and recovery brunches cooked by a private villa chef.',
+          eventSource: 'Music Festival'
+        },
+        art: {
+          html: 'ARCHITECTURAL <span class="gold-word">SANCTUARIES</span> FOR ART &amp; HERITAGE.',
+          sub: 'Step from gallery openings and heritage festivals into restored Konkan verandahs, Himalayan stone retreats, and regal Udaipur and Jaipur estates with Privé butler service.',
+          eventSource: 'Art & History Event'
+        }
+      };
+
+      const PROPERTIES = [
+        {
+          id: 'heliconia',
+          name: 'Heliconia Bungalows',
+          destination: 'North Goa',
+          location: 'Anjuna, North Goa',
+          rating: '5.0 / 5 Top Rated',
+          bhk: '3 to 9 BHK',
+          guests: 'Up to 21 Guests',
+          maxGuests: 21,
+          priceNum: 26462,
+          priceDisplay: '₹26,462',
+          priceNote: 'per night for 3-BHK bungalow (up to 9-BHK estate)',
+          amenities: 'Private Pool / Balconies / On-Site Café / Near Vagator Beach',
+          description: 'Warmly lit tropical pool bungalows in Anjuna near Vagator Beach, offering private pools, breezy balconies, and an on-site café ideal for music festival crews and college squads.',
+          image: 'https://cpjlcwamma.cloudimg.io/Warmly_Lit_Tropical_Villa_Courtyard_a62b343fe4.webp?width=1200&height=800&func=boundmin&force_format=webp&q=80'
+        },
+        {
+          id: 'royce',
+          name: 'Royce Cottage (Privé)',
+          destination: 'Kasauli',
+          location: 'Jabli, Kasauli',
+          rating: '4.9 / 5 (771 reviews)',
+          bhk: '4 BHK',
+          guests: 'Up to 10 Guests',
+          maxGuests: 10,
+          priceNum: 33924,
+          priceDisplay: '₹33,924',
+          priceNote: 'per night (Privé hilltop retreat)',
+          amenities: 'Indoor Bar / Sky Deck Terrace / Clubhouse / 360° Hill Views',
+          description: 'Perched amidst pine hills in Jabli, Kasauli, Royce Cottage is a signature ELIVAAS Privé retreat featuring an indoor wooden bar, panoramic sky deck terrace, and clubhouse access.',
+          image: 'https://cpjlcwamma.cloudimg.io/DJI_20250417165411_0307_D_Edit_1_7e7a5f66cd.jpg?width=1200&height=800&func=boundmin&force_format=webp&q=80'
+        },
+        {
+          id: 'mocha',
+          name: 'Casa Mocha',
+          destination: 'Alibaug',
+          location: 'Zirad Pada, Alibaug',
+          rating: '4.9 / 5 (42 reviews)',
+          bhk: '5 BHK',
+          guests: 'Up to 12 Guests',
+          maxGuests: 12,
+          priceNum: 43981,
+          priceDisplay: '₹43,981',
+          priceNote: 'per night excluding taxes',
+          amenities: '550 sq.ft Private Pool / Konkan Verandah / Entertainment Lounge / Pet-Friendly',
+          description: 'An hour from Mumbai by ferry near Mandwa, Casa Mocha blends coastal Konkan charm with a 550 sq.ft private pool, 1,500 sq.ft garden, shaded verandah, and entertainment lounge.',
+          image: 'https://cpjlcwamma.cloudimg.io/DSC_06323_b35da64a86.jpg?width=1200&height=800&func=boundmin&force_format=webp&q=80'
+        },
+        {
+          id: 'sreelakam',
+          name: 'Sreelakam Villa',
+          destination: 'Karjat',
+          location: 'Karjat, Maharashtra',
+          rating: '5.0 / 5 (61 reviews)',
+          bhk: '4 BHK',
+          guests: 'Up to 12 Guests',
+          maxGuests: 12,
+          priceNum: 17385,
+          priceDisplay: '₹17,385',
+          priceNote: 'per night with event offers',
+          amenities: 'Private Pool / 360° Hill Views / Terrace Lounge / Near Sahyadri Waterfall',
+          description: 'Two hours from Mumbai and Pune near Sahyadri Waterfall, Sreelakam Villa offers sweeping 360-degree mountain views, a private pool, Moroccan-tiled dining, and open terrace lounges.',
+          image: 'https://cpjlcwamma.cloudimg.io/DJI_20260702183156_0024_D_110ef664a6.jpg?width=1200&height=800&func=boundmin&force_format=webp&q=80'
+        },
+        {
+          id: 'shyam-estate',
+          name: 'The Shyam Estate',
+          destination: 'Udaipur',
+          location: 'Ladiya Kheda, Udaipur',
+          rating: 'Signature Collection',
+          bhk: '8 BHK',
+          guests: 'Up to 24 Guests',
+          maxGuests: 24,
+          priceNum: 43917,
+          priceDisplay: '₹43,917',
+          priceNote: 'per night (8-BHK full estate)',
+          amenities: '512 sq.ft Private Pool / Kids Pool / Aravalli Hill Views / Fire Pit Lawns',
+          description: 'Set against the Aravalli hills minutes from Fateh Sagar Lake and City Palace, this sprawling 8-bedroom estate features sapphire-lit pools, landscaped lawns, and Mewar-inspired suites.',
+          image: 'https://cpjlcwamma.cloudimg.io/2_V7_A1189_ec16853806.jpg?width=1200&height=800&func=boundmin&force_format=webp&q=80'
+        }
+      ];
+
+      const WHEEL_SLICES = ['North Goa', 'Kasauli', 'Alibaug', 'Karjat', 'Udaipur', 'Jaipur'];
+
+      const OBJECT_PERKS = {
+        pool: {
+          kicker: '//MIDNIGHT POOL ACCESS',
+          title: 'Nobody blows a whistle at 7 PM when the pool is yours.',
+          body: 'Jump in after a college fest or float under Goa stars after a headliner set—every featured ELIVAAS villa comes with its own private pool deck and zero hotel curfews.',
+          dest: 'North Goa',
+          cta: 'Check North Goa Pool Villas'
+        },
+        vinyl: {
+          kicker: '//AFTERPARTY DECK & LOUNGE',
+          title: 'Keep the playlist going without a front desk calling your room.',
+          body: 'From glass sky bridge lounges and dedicated home theatres to sprawling lawns, our estates give your whole group room to gather, unwind, and host effortlessly.',
+          dest: 'Karjat',
+          cta: 'Check Karjat Squad Villas'
+        },
+        cocktail: {
+          kicker: '//ON-CALL COCKTAIL CONNOISSEUR',
+          title: 'Handcrafted pours mixed right beside your sunset verandah.',
+          body: 'Skip the crowded bar queues—book our in-house Privé mixologist to shake signature cocktails while your crew claims the best seats for golden hour.',
+          dest: 'Alibaug',
+          cta: 'Check Alibaug Coastal Villas'
+        },
+        bonfire: {
+          kicker: '//STARLIT BONFIRE & LIVE BARBEQUE',
+          title: 'Smoky grills, warm embers, and acoustic sessions in the hills.',
+          body: 'Perfect for Kasauli pine nights and Karjat monsoon weekends—our villa chefs handle the live barbeque setup while you focus on late-night stories.',
+          dest: 'Kasauli',
+          cta: 'Check Kasauli Hill Retreats'
+        },
+        arch: {
+          kicker: '//HERITAGE & ARCHITECTURAL SOUL',
+          title: 'Homes designed with craft, poise, and Privé butler care.',
+          body: 'Curated for patrons of art, literature, and history—discover 100 heritage estates across Udaipur and Jaipur, complete with reading corners, organic toiletries, and unhurried mornings.',
+          dest: 'Udaipur',
+          cta: 'Check Udaipur Heritage Estates'
+        },
+        yacht: {
+          kicker: '//PRIVATE YACHT CHARTERS',
+          title: 'Take your milestone celebration straight onto open waters.',
+          body: 'Pair your Goa or Alibaug villa booking with a private golden-hour yacht curated end-to-end by our 24x7 ELIVAAS concierge desk.',
+          dest: 'North Goa',
+          cta: 'Plan a Goa Villa & Yacht Trip'
+        }
+      };
+
+      const CREATORS = [
+        {
+          name: 'Dolly Singh',
+          role: 'Digital Creator & Actor',
+          category: 'Creators',
+          storyTitle: 'Sweet Nostalgia',
+          quote: '“A stay that brought back the warmth of old times, with effortless hospitality, sunlit corners, and complete peace.”',
+          edition: 'ELIVAAS Guest Story'
+        },
+        {
+          name: 'Divya Agarwal',
+          role: 'Actor & Performer',
+          category: 'Creators',
+          storyTitle: 'Home, Heart, Happiness',
+          quote: '“Where unhurried time with your favourite people turns into lasting memories inside a home that feels entirely yours.”',
+          edition: 'ELIVAAS Guest Story'
+        },
+        {
+          name: 'Yami Gautam',
+          role: 'Bollywood Actor',
+          category: 'Celebrities',
+          storyTitle: 'Star-Studded Stays',
+          quote: '“Timeless elegance, serene surroundings, and thoughtful luxury that elevates every moment of a private getaway.”',
+          edition: 'Celebrities First Choice'
+        },
+        {
+          name: 'Krishna Mukherjee',
+          role: 'Actor & Creator',
+          category: 'Creators',
+          storyTitle: 'Vacation Mode',
+          quote: '“Escape, unwind, and live the moment—every poolside afternoon felt like a private resort designed just for us.”',
+          edition: 'ELIVAAS Guest Story'
+        },
+        {
+          name: 'Parthiv Patel',
+          role: 'Indian Cricketer',
+          category: 'Celebrities',
+          storyTitle: 'Memorable Escapes',
+          quote: '“When you want genuine privacy, generous space, and five-star service away from the spotlight, ELIVAAS delivers effortlessly.”',
+          edition: 'Star-Studded Stays'
+        },
+        {
+          name: 'Prattika Shah',
+          role: 'Lifestyle & Wellness Creator',
+          category: 'Creators',
+          storyTitle: 'Mindful Escape',
+          quote: '“Slow mornings, lush greenery, and mindful moments—an architectural sanctuary you never want to check out of.”',
+          edition: 'ELIVAAS Privé'
+        }
+      ];
+
+      const STORAGE_KEY = 'elivaas_event_leads_v5';
+      let state = {
+        activeMood: 'universities',
+        eventSource: 'University Fest',
+        struckSet: {},
+        activePropFilter: 'All',
+        selectedVillaId: 'heliconia',
+        squadSize: 10,
+        wheelRotation: 0,
+        wheelSpinning: false,
+        spunDestination: null,
+        activeObj: 'pool',
+        activeCreatorFilter: 'All',
+        selectedCreatorName: 'Dolly Singh',
+        leads: loadLeads(),
+        lastSubmittedLead: null
+      };
+
+      function loadLeads() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveLeads() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.leads));
+        } catch (e) {}
+        updateLeadCountBadge();
+      }
+
+      function updateLeadCountBadge() {
+        const badge = document.getElementById('leadCountBadge');
+        if (badge) badge.textContent = String(state.leads.length);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 2800);
+      }
+
+      /* Graceful luxury fallback for external villa photos when offline */
+      window.addEventListener('error', function (e) {
+        const img = e.target;
+        if (img && img.tagName === 'IMG' && !img.dataset.fb) {
+          img.dataset.fb = '1';
+          const label = encodeURIComponent((img.alt || 'ELIVAAS Villa').slice(0, 34));
+          img.src = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%231A1A1A'/%3E%3Crect x='24' y='24' width='752' height='552' fill='none' stroke='%23D6A171' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='400' y='282' fill='%23EFBF8E' font-family='Georgia,serif' font-size='26' letter-spacing='6' text-anchor='middle'%3EELIVAAS%3C/text%3E%3Ctext x='400' y='324' fill='%23FFFFFF' font-family='sans-serif' font-size='16' font-weight='600' text-anchor='middle'%3E" + label + "%3C/text%3E%3C/svg%3E";
+        }
+      }, true);
+
+      /* ----------------------------------------------------------------------
+         60FPS CHAMPAGNE EFFERVESCENCE & GOLD SHIMMER CANVAS ENGINE
+         ---------------------------------------------------------------------- */
+      const elivaasFx = {
+        canvas: null,
+        ctx: null,
+        particles: [],
+        rafId: null,
+        w: 0,
+        h: 0
+      };
+
+      function isReducedMotion() {
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      }
+
+      function initElivaasFxCanvas() {
+        elivaasFx.canvas = document.getElementById('elivaasFxCanvas');
+        if (!elivaasFx.canvas) return;
+        elivaasFx.ctx = elivaasFx.canvas.getContext('2d');
+        resizeElivaasFx();
+        window.addEventListener('resize', resizeElivaasFx);
+      }
+
+      function resizeElivaasFx() {
+        if (!elivaasFx.canvas || !elivaasFx.ctx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        elivaasFx.w = window.innerWidth;
+        elivaasFx.h = window.innerHeight;
+        elivaasFx.canvas.width = Math.floor(elivaasFx.w * dpr);
+        elivaasFx.canvas.height = Math.floor(elivaasFx.h * dpr);
+        elivaasFx.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function runElivaasFxLoop() {
+        if (elivaasFx.rafId || !elivaasFx.ctx) return;
+        const step = function () {
+          const ctx = elivaasFx.ctx;
+          ctx.clearRect(0, 0, elivaasFx.w, elivaasFx.h);
+          for (let i = elivaasFx.particles.length - 1; i >= 0; i--) {
+            const p = elivaasFx.particles[i];
+            p.age += 16.6;
+            if (p.age >= p.life) {
+              elivaasFx.particles.splice(i, 1);
+              continue;
+            }
+            const t = p.age / p.life;
+            p.vx *= p.drag;
+            p.vy = p.vy * p.drag + p.gravity;
+            p.x += p.vx + Math.sin(p.age * 0.014 + p.wobble) * 0.25;
+            p.y += p.vy;
+
+            const alpha = Math.pow(1 - t, 1.4) * p.maxAlpha;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            if (p.kind === 'bubble') {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = p.fill;
+              ctx.fill();
+              ctx.lineWidth = 0.9;
+              ctx.strokeStyle = '#F5D6B3';
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.arc(p.x - p.r * 0.3, p.y - p.r * 0.3, p.r * 0.28, 0, Math.PI * 2);
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fill();
+            } else {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = p.fill;
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+
+          if (elivaasFx.particles.length > 0) {
+            elivaasFx.rafId = window.requestAnimationFrame(step);
+          } else {
+            ctx.clearRect(0, 0, elivaasFx.w, elivaasFx.h);
+            elivaasFx.rafId = null;
+          }
+        };
+        elivaasFx.rafId = window.requestAnimationFrame(step);
+      }
+
+      function emitChampagneBubbles(originX, originY, count) {
+        if (isReducedMotion() || !elivaasFx.ctx) return;
+        const n = count || (window.innerWidth < 640 ? 14 : 20);
+        const fills = ['rgba(245, 214, 179, 0.55)', 'rgba(214, 161, 113, 0.65)', 'rgba(255, 255, 255, 0.5)'];
+        for (let i = 0; i < n; i++) {
+          const angle = -Math.PI * 0.5 + (Math.random() - 0.5) * 1.4;
+          const speed = 1.1 + Math.random() * 2.8;
+          elivaasFx.particles.push({
+            kind: i % 3 === 0 ? 'glint' : 'bubble',
+            x: originX + (Math.random() - 0.5) * 28,
+            y: originY + (Math.random() - 0.5) * 10,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.6,
+            drag: 0.94,
+            gravity: -0.045,
+            r: i % 3 === 0 ? 1.4 + Math.random() * 1.4 : 2.2 + Math.random() * 3.4,
+            fill: fills[i % fills.length],
+            wobble: Math.random() * 6,
+            maxAlpha: 0.9,
+            age: 0,
+            life: 620 + Math.random() * 340
+          });
+        }
+        runElivaasFxLoop();
+      }
+
+      function emitBubblesFromEl(el, count) {
+        if (!el || !el.getBoundingClientRect) return;
+        const rect = el.getBoundingClientRect();
+        emitChampagneBubbles(rect.left + rect.width * 0.5, rect.top + rect.height * 0.4, count || 12);
+      }
+
+      /* ----------------------------------------------------------------------
+         TWO CHAMPAGNE GLASSES CHEERS MICRO-ANIMATION (ON CLOSING BUTTONS)
+         ---------------------------------------------------------------------- */
+      let cheersHideTimer = null;
+      let cheersBubbleTimer = null;
+
+      function triggerChampagneCheers(labelText) {
+        const stage = document.getElementById('cheersStage');
+        const labelEl = document.getElementById('cheersLabel');
+        if (!stage) return;
+
+        clearTimeout(cheersHideTimer);
+        clearTimeout(cheersBubbleTimer);
+        if (labelEl && labelText) labelEl.textContent = labelText;
+
+        stage.classList.remove('is-active', 'is-clinking');
+        void stage.offsetWidth;
+        stage.classList.add('is-active', 'is-clinking');
+
+        cheersBubbleTimer = setTimeout(function () {
+          const rect = stage.getBoundingClientRect();
+          emitChampagneBubbles(rect.left + 48, rect.top + 16, window.innerWidth < 640 ? 14 : 22);
+        }, 280);
+
+        cheersHideTimer = setTimeout(function () {
+          stage.classList.remove('is-active', 'is-clinking');
+        }, 1220);
+      }
+
+      /* ----------------------------------------------------------------------
+         INTERACTIVE ARCHITECTURAL WIREFRAME CANVAS IN HERO
+         ---------------------------------------------------------------------- */
+      function initHeroGridCanvas() {
+        const canvas = document.getElementById('heroGridCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let w = 0;
+        let h = 0;
+        let t = 0;
+        let mx = -500;
+        let my = -500;
+
+        function resize() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          w = canvas.width = Math.max(300, Math.floor(rect.width));
+          h = canvas.height = Math.max(300, Math.floor(rect.height));
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        canvas.parentElement.addEventListener('mousemove', function (e) {
+          const rect = canvas.getBoundingClientRect();
+          mx = e.clientX - rect.left;
+          my = e.clientY - rect.top;
+        });
+        canvas.parentElement.addEventListener('mouseleave', function () {
+          mx = -500;
+          my = -500;
+        });
+
+        function draw() {
+          t += 0.008;
+          ctx.clearRect(0, 0, w, h);
+
+          // Flowing interactive gold architectural lines that deflect gently near pointer
+          ctx.strokeStyle = 'rgba(214, 161, 113, 0.16)';
+          ctx.lineWidth = 1;
+          for (let row = 0; row < 5; row++) {
+            const baseY = h * (0.16 + row * 0.18);
+            ctx.beginPath();
+            for (let x = 0; x <= w; x += 22) {
+              let y = baseY + Math.sin(x * 0.0045 + t + row * 1.1) * 18;
+              const dx = x - mx;
+              const dy = y - my;
+              const d = Math.sqrt(dx * dx + dy * dy);
+              if (d < 150) {
+                y += ((150 - d) / 150) * (dy >= 0 ? 18 : -18);
+              }
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+          window.requestAnimationFrame(draw);
+        }
+        window.requestAnimationFrame(draw);
+      }
+
+      /* ----------------------------------------------------------------------
+         DESKTOP HAIRLINE CURSOR FOLLOWER
+         ---------------------------------------------------------------------- */
+      function initCursorRing() {
+        const ring = document.getElementById('cursorRing');
+        if (!ring || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+        let cx = -100, cy = -100, tx = -100, ty = -100;
+        document.addEventListener('mousemove', function (e) {
+          tx = e.clientX;
+          ty = e.clientY;
+        });
+        document.addEventListener('mouseover', function (e) {
+          const hit = e.target.closest('a, button, input, select');
+          ring.classList.toggle('is-hover', Boolean(hit));
+        });
+
+        function loop() {
+          cx += (tx - cx) * 0.18;
+          cy += (ty - cy) * 0.18;
+          ring.style.transform = 'translate(' + (cx - 15) + 'px, ' + (cy - 15) + 'px)';
+          window.requestAnimationFrame(loop);
+        }
+        window.requestAnimationFrame(loop);
+      }
+
+      function setMood(moodKey) {
+        const mood = HERO_MOODS[moodKey] || HERO_MOODS.universities;
+        state.activeMood = moodKey;
+        state.eventSource = mood.eventSource;
+
+        const h1 = document.getElementById('heroHeadline');
+        h1.classList.remove('is-switching');
+        void h1.offsetWidth;
+        h1.innerHTML = mood.html;
+        h1.classList.add('is-switching');
+        document.getElementById('heroSubcopy').textContent = mood.sub;
+
+        document.querySelectorAll('.hero-tab').forEach(function (b) {
+          const act = b.getAttribute('data-mood') === moodKey;
+          b.classList.toggle('is-active', act);
+          b.setAttribute('aria-selected', String(act));
+        });
+
+        document.querySelectorAll('.event-seg-btn').forEach(function (b) {
+          const act = b.getAttribute('data-event-source') === mood.eventSource;
+          b.classList.toggle('is-active', act);
+          b.setAttribute('aria-selected', String(act));
+        });
+      }
+
+      function renderVillaStage() {
+        const filtered = state.activePropFilter === 'All'
+          ? PROPERTIES
+          : PROPERTIES.filter(function (p) { return p.destination === state.activePropFilter; });
+
+        if (!filtered.some(function (p) { return p.id === state.selectedVillaId; })) {
+          state.selectedVillaId = filtered[0].id;
+        }
+        const active = PROPERTIES.find(function (p) { return p.id === state.selectedVillaId; }) || PROPERTIES[0];
+
+        const img = document.getElementById('stageMainImg');
+        const shutter = document.getElementById('villaShutter');
+        if (img.getAttribute('data-current-id') !== active.id) {
+          const isInitial = !img.getAttribute('data-current-id');
+          delete img.dataset.fb;
+          img.classList.remove('is-swapping');
+          void img.offsetWidth;
+          img.src = active.image;
+          img.alt = active.name + ' in ' + active.location;
+          img.setAttribute('data-current-id', active.id);
+          img.classList.add('is-swapping');
+          if (!isInitial && shutter && !isReducedMotion()) {
+            shutter.classList.remove('is-wiping');
+            void shutter.offsetWidth;
+            shutter.classList.add('is-wiping');
+          }
+        }
+
+        document.getElementById('stageLoc').textContent = active.location;
+        document.getElementById('stageTitle').textContent = active.name;
+        document.getElementById('stageDesc').textContent = active.description;
+        document.getElementById('stageBhk').textContent = active.bhk;
+        document.getElementById('stageGuests').textContent = active.guests;
+        document.getElementById('stageRating').textContent = active.rating;
+        document.getElementById('stageAmenities').textContent = active.amenities;
+
+        document.getElementById('stageThumbRail').innerHTML = filtered.map(function (p) {
+          return (
+            '<button type="button" class="thumb-btn' + (p.id === active.id ? ' is-active' : '') + '" data-select-villa="' + p.id + '">' +
+              '<img referrerpolicy="no-referrer" src="' + p.image + '" alt="' + p.name + '" loading="lazy" />' +
+              '<span>' + p.name + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        const slider = document.getElementById('squadSlider');
+        slider.max = String(active.maxGuests);
+        if (state.squadSize > active.maxGuests) {
+          state.squadSize = active.maxGuests;
+          slider.value = String(state.squadSize);
+        }
+
+        const perPerson = Math.round(active.priceNum / Math.max(1, state.squadSize));
+        document.getElementById('squadCountLabel').textContent = state.squadSize + ' guests';
+        const splitEl = document.getElementById('splitPriceVal');
+        splitEl.textContent = '₹' + perPerson.toLocaleString('en-IN') + ' / person';
+        splitEl.classList.remove('is-ticking');
+        void splitEl.offsetWidth;
+        splitEl.classList.add('is-ticking');
+
+        // Animated efficiency bar (more guests = lower cost ratio bar)
+        const fillPct = Math.min(100, Math.max(16, Math.round((perPerson / 15000) * 100)));
+        document.getElementById('meterFill').style.width = fillPct + '%';
+
+        document.getElementById('splitSubVal').textContent =
+          'Estimated nightly share based on ' + active.priceDisplay + ' (' + active.priceNote + ') at ' + active.name + '.';
+      }
+
+      /* ----------------------------------------------------------------------
+         SPIN THE DESTINATION WHEEL PHYSICS
+         ---------------------------------------------------------------------- */
+      function spinDestinationWheel() {
+        if (state.wheelSpinning) return;
+        state.wheelSpinning = true;
+        const spinBtn = document.getElementById('spinWheelBtn');
+        spinBtn.textContent = 'Spinning...';
+
+        const sliceIndex = Math.floor(Math.random() * WHEEL_SLICES.length);
+        // Each slice spans 60 deg; center of sliceIndex is (sliceIndex * 60 + 30)
+        // To land that slice under the top pointer (0 deg), rotate clockwise by (360 - center)
+        const targetOffset = (360 - (sliceIndex * 60 + 30)) % 360;
+        const currentMod = state.wheelRotation % 360;
+        const delta = (targetOffset - currentMod + 360) % 360;
+        state.wheelRotation += 1440 + delta; // 4 full rotations + target
+
+        document.getElementById('destWheelSvg').style.transform = 'rotate(' + state.wheelRotation + 'deg)';
+
+        setTimeout(function () {
+          state.wheelSpinning = false;
+          state.spunDestination = WHEEL_SLICES[sliceIndex];
+          spinBtn.textContent = 'Spin Again';
+          document.getElementById('wheelResult').textContent =
+            'Destination unlocked: ' + state.spunDestination + ' — ready for your event pass.';
+          const lockBtn = document.getElementById('lockSpunDestBtn');
+          lockBtn.style.display = 'inline-flex';
+          lockBtn.textContent = 'Lock ' + state.spunDestination + ' in Pass';
+          fireBrandConfetti();
+        }, 3250);
+      }
+
+      function renderObjectReveal() {
+        const obj = OBJECT_PERKS[state.activeObj] || OBJECT_PERKS.pool;
+        document.getElementById('objectReveal').innerHTML =
+          '<div class="object-reveal__kicker">' + obj.kicker + '</div>' +
+          '<h3 class="object-reveal__title">' + obj.title + '</h3>' +
+          '<p class="object-reveal__body">' + obj.body + '</p>' +
+          '<button type="button" class="btn btn--gold" id="objActionBtn">' + obj.cta + '</button>';
+
+        document.getElementById('objActionBtn').addEventListener('click', function () {
+          prefillDestinationAndScroll(obj.dest);
+        });
+      }
+
+      function renderCreators() {
+        const filtered = state.activeCreatorFilter === 'All'
+          ? CREATORS
+          : CREATORS.filter(function (c) { return c.category === state.activeCreatorFilter; });
+
+        if (!filtered.some(function (c) { return c.name === state.selectedCreatorName; })) {
+          state.selectedCreatorName = filtered[0].name;
+        }
+        const activeIdx = filtered.findIndex(function (c) { return c.name === state.selectedCreatorName; });
+        const active = filtered[activeIdx] || filtered[0];
+
+        document.getElementById('creatorRoster').innerHTML = filtered.map(function (c) {
+          const isAct = c.name === active.name;
+          return (
+            '<button type="button" class="roster-btn' + (isAct ? ' is-active' : '') + '" data-creator-name="' + c.name + '" role="tab" aria-selected="' + String(isAct) + '">' +
+              '<span class="roster-btn__name">' + c.name + '</span>' +
+              '<span class="roster-btn__role">' + c.role + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        document.getElementById('creatorStage').innerHTML =
+          '<div class="creator-stage__tag">' + active.edition + ' // ' + active.storyTitle + '</div>' +
+          '<blockquote class="creator-stage__quote">' + active.quote + '</blockquote>' +
+          '<div class="creator-stage__meta">' +
+            '<div>' +
+              '<div style="font-size: 1.05rem; font-weight: 800; color: var(--ink-dark);">' + active.name + '</div>' +
+              '<div style="font-size: 0.84rem; color: var(--ink-muted);">' + active.role + '</div>' +
+            '</div>' +
+            '<div class="creator-nav-btns">' +
+              '<button type="button" class="btn btn--outline-dark btn--sm" id="prevCreatorBtn">Previous</button>' +
+              '<button type="button" class="btn btn--outline-dark btn--sm" id="nextCreatorBtn">Next Story</button>' +
+              '<a href="#lead-form" class="btn btn--burgundy btn--sm" data-cheers="Plan Your Villa Escape">Plan a Stay</a>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById('prevCreatorBtn').addEventListener('click', function () {
+          const prev = filtered[(activeIdx - 1 + filtered.length) % filtered.length];
+          state.selectedCreatorName = prev.name;
+          renderCreators();
+        });
+        document.getElementById('nextCreatorBtn').addEventListener('click', function () {
+          const next = filtered[(activeIdx + 1) % filtered.length];
+          state.selectedCreatorName = next.name;
+          renderCreators();
+        });
+      }
+
+      function prefillDestinationAndScroll(destination) {
+        const destSelect = document.getElementById('leadDestination');
+        const formWrap = document.getElementById('leadFormContainer');
+        const confirmWrap = document.getElementById('leadConfirmation');
+        const leadBox = document.getElementById('lead-form');
+
+        formWrap.style.display = 'block';
+        confirmWrap.classList.remove('is-visible');
+
+        if (destSelect) {
+          destSelect.value = destination;
+          syncQuickDestBtns(destination);
+          clearFieldError('leadDestination', 'errDestination');
+        }
+
+        leadBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        leadBox.classList.add('is-highlighted');
+        setTimeout(function () {
+          leadBox.classList.remove('is-highlighted');
+          const nameInput = document.getElementById('leadName');
+          if (nameInput) nameInput.focus();
+        }, 650);
+
+        showToast('Pre-selected ' + destination + ' in your event pass form.');
+      }
+
+      function syncQuickDestBtns(val) {
+        document.querySelectorAll('.dest-btn').forEach(function (btn) {
+          btn.classList.toggle('is-selected', btn.getAttribute('data-dest') === val);
+        });
+      }
+
+      function showFieldError(inputId, errId) {
+        const inp = document.getElementById(inputId);
+        const err = document.getElementById(errId);
+        if (inp) inp.classList.add('is-error');
+        if (err) err.classList.add('is-visible');
+      }
+
+      function clearFieldError(inputId, errId) {
+        const inp = document.getElementById(inputId);
+        const err = document.getElementById(errId);
+        if (inp) inp.classList.remove('is-error');
+        if (err) err.classList.remove('is-visible');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function fireBrandConfetti() {
+        if (typeof window.confetti === 'function') {
+          window.confetti({
+            particleCount: 65,
+            spread: 68,
+            origin: { y: 0.55 },
+            colors: ['#800020', '#D6A171', '#EFBF8E', '#FFFFFF']
+          });
+        }
+      }
+
+      function handleLeadSubmit(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('leadName').value.trim();
+        const phone = document.getElementById('leadPhone').value.replace(/\D/g, '');
+        const email = document.getElementById('leadEmail').value.trim();
+        const destination = document.getElementById('leadDestination').value;
+
+        let valid = true;
+        if (name.length < 2) { showFieldError('leadName', 'errName'); valid = false; }
+        else { clearFieldError('leadName', 'errName'); }
+
+        if (!/^[6-9]\d{9}$/.test(phone)) { showFieldError('leadPhone', 'errPhone'); valid = false; }
+        else { clearFieldError('leadPhone', 'errPhone'); }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showFieldError('leadEmail', 'errEmail'); valid = false; }
+        else { clearFieldError('leadEmail', 'errEmail'); }
+
+        if (!destination) { showFieldError('leadDestination', 'errDestination'); valid = false; }
+        else { clearFieldError('leadDestination', 'errDestination'); }
+
+        if (!valid) {
+          showToast('Please review the highlighted fields before submitting.');
+          return;
+        }
+
+        let prefix = 'CAMPUS';
+        if (state.eventSource === 'Music Festival') prefix = 'FEST';
+        if (state.eventSource === 'Art & History Event') prefix = 'CULTURE';
+
+        const code = 'ELV-' + prefix + '-' + String(Math.floor(1000 + Math.random() * 9000));
+        const leadRecord = {
+          code: code,
+          eventSource: state.eventSource,
+          name: name,
+          mobile: '+91 ' + phone,
+          email: email,
+          destination: destination,
+          timestamp: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+        };
+
+        state.leads.unshift(leadRecord);
+        state.lastSubmittedLead = leadRecord;
+        saveLeads();
+
+        document.getElementById('confirmCode').textContent = code;
+        document.getElementById('confirmSummary').innerHTML =
+          '<div><span>Name</span><strong>' + escapeHtml(leadRecord.name) + '</strong></div>' +
+          '<div><span>Mobile</span><strong>' + escapeHtml(leadRecord.mobile) + '</strong></div>' +
+          '<div><span>Email</span><strong>' + escapeHtml(leadRecord.email) + '</strong></div>' +
+          '<div><span>Destination</span><strong>' + escapeHtml(leadRecord.destination) + '</strong></div>' +
+          '<div><span>Event Activation</span><strong>' + escapeHtml(leadRecord.eventSource) + '</strong></div>';
+
+        document.getElementById('leadFormContainer').style.display = 'none';
+        document.getElementById('leadConfirmation').classList.add('is-visible');
+        triggerChampagneCheers('Pass Unlocked — Cheers!');
+        fireBrandConfetti();
+        showToast('Your ELIVAAS event privilege pass has been generated.');
+      }
+
+      function renderSalesTable() {
+        const summary = document.getElementById('salesCountSummary');
+        const wrap = document.getElementById('salesTableWrap');
+        summary.textContent = state.leads.length + (state.leads.length === 1 ? ' lead captured in this session' : ' leads captured in this session');
+
+        if (!state.leads.length) {
+          wrap.innerHTML = '<p style="padding: 20px; text-align: center; color: var(--ink-muted); border: 1px solid var(--line-light);">Submit the lead capture form above to preview live sales CRM entries here.</p>';
+          return;
+        }
+
+        const rows = state.leads.map(function (l) {
+          return (
+            '<tr>' +
+              '<td><strong>' + escapeHtml(l.code) + '</strong></td>' +
+              '<td>' + escapeHtml(l.name) + '</td>' +
+              '<td>' + escapeHtml(l.mobile) + '</td>' +
+              '<td>' + escapeHtml(l.email) + '</td>' +
+              '<td>' + escapeHtml(l.destination) + '</td>' +
+              '<td>' + escapeHtml(l.eventSource) + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        wrap.innerHTML =
+          '<table class="lead-table">' +
+            '<thead><tr><th>Code</th><th>Name</th><th>Mobile</th><th>Email</th><th>Destination</th><th>Event</th></tr></thead>' +
+            '<tbody>' + rows + '</tbody>' +
+          '</table>';
+      }
+
+      function exportLeadsCsv() {
+        if (!state.leads.length) {
+          showToast('There are no captured leads to export yet.');
+          return;
+        }
+        const header = ['Privilege Code', 'Name', 'Mobile', 'Email', 'Travel Destination', 'Event Activation', 'Captured At'];
+        const lines = [header.join(',')].concat(state.leads.map(function (l) {
+          return [l.code, l.name, l.mobile, l.email, l.destination, l.eventSource, l.timestamp]
+            .map(function (cell) { return '"' + String(cell).replace(/"/g, '""') + '"'; })
+            .join(',');
+        }));
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'elivaas-event-leads.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported ' + state.leads.length + ' captured leads to CSV.');
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Privilege details copied to your clipboard.');
+          }).catch(function () { fallbackCopy(text); });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Privilege details copied to your clipboard.');
+        } catch (e) {
+          showToast('Please copy your privilege code directly from the pass.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        initHeroGridCanvas();
+        initElivaasFxCanvas();
+        initCursorRing();
+        renderVillaStage();
+        renderObjectReveal();
+        renderCreators();
+        updateLeadCountBadge();
+
+        // Delegated Champagne Cheers on any closing / claim / modal-close CTA
+        document.addEventListener('click', function (e) {
+          const cheersBtn = e.target.closest('[data-cheers]');
+          if (cheersBtn) {
+            triggerChampagneCheers(cheersBtn.getAttribute('data-cheers') || 'Cheers to Your Stay');
+          }
+        });
+
+        // Mobile Drawer
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const drawer = document.getElementById('mobileDrawer');
+        menuBtn.addEventListener('click', function () {
+          const open = drawer.classList.toggle('is-open');
+          menuBtn.setAttribute('aria-expanded', String(open));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            drawer.classList.remove('is-open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // Hero Mood Tabs & Lead Form Event Segment Sync
+        document.querySelectorAll('.hero-tab').forEach(function (btn) {
+          btn.addEventListener('click', function () { setMood(btn.getAttribute('data-mood')); });
+        });
+        document.querySelectorAll('.event-seg-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const src = btn.getAttribute('data-event-source');
+            if (src === 'University Fest') setMood('universities');
+            else if (src === 'Music Festival') setMood('festivals');
+            else setMood('art');
+          });
+        });
+
+        // Strike-Off Interactive Stack + Animated Progress Ring + Stamp
+        document.getElementById('strikeStack').addEventListener('click', function (e) {
+          const item = e.target.closest('.strike-item');
+          if (!item) return;
+          const idx = item.getAttribute('data-strike');
+          state.struckSet[idx] = !state.struckSet[idx];
+          item.classList.toggle('is-struck', state.struckSet[idx]);
+          item.querySelector('.strike-item__status').textContent = state.struckSet[idx] ? 'Ditched' : 'Tap to ditch';
+
+          const count = Object.keys(state.struckSet).filter(function (k) { return state.struckSet[k]; }).length;
+          const circumference = 125.6;
+          document.getElementById('ringFill').style.strokeDashoffset = String(circumference - (count / 4) * circumference);
+          document.getElementById('ringLabel').textContent = count + ' / 4';
+
+          emitBubblesFromEl(item, 10);
+          const stamp = document.getElementById('cancelStamp');
+          if (count === 4) {
+            stamp.classList.add('is-visible');
+            triggerChampagneCheers('Hotel Era Cancelled');
+            fireBrandConfetti();
+          } else {
+            stamp.classList.remove('is-visible');
+          }
+        });
+
+        // Quick Destinations & Form
+        document.querySelectorAll('.dest-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const dest = btn.getAttribute('data-dest');
+            document.getElementById('leadDestination').value = dest;
+            syncQuickDestBtns(dest);
+            clearFieldError('leadDestination', 'errDestination');
+          });
+        });
+        document.getElementById('leadDestination').addEventListener('change', function (e) {
+          syncQuickDestBtns(e.target.value);
+          clearFieldError('leadDestination', 'errDestination');
+        });
+        document.getElementById('leadPhone').addEventListener('input', function (e) {
+          e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+          clearFieldError('leadPhone', 'errPhone');
+        });
+        document.getElementById('leadName').addEventListener('input', function () { clearFieldError('leadName', 'errName'); });
+        document.getElementById('leadEmail').addEventListener('input', function () { clearFieldError('leadEmail', 'errEmail'); });
+        document.getElementById('elivaasLeadForm').addEventListener('submit', handleLeadSubmit);
+
+        document.getElementById('copyLeadBtn').addEventListener('click', function () {
+          if (!state.lastSubmittedLead) return;
+          const l = state.lastSubmittedLead;
+          copyText('ELIVAAS Event Privilege | Code: ' + l.code + ' | Name: ' + l.name + ' | Destination: ' + l.destination + ' | Concierge: +91 92173 39851');
+        });
+        document.getElementById('resetFormBtn').addEventListener('click', function () {
+          document.getElementById('elivaasLeadForm').reset();
+          syncQuickDestBtns('');
+          document.getElementById('leadConfirmation').classList.remove('is-visible');
+          document.getElementById('leadFormContainer').style.display = 'block';
+          document.getElementById('leadName').focus();
+        });
+
+        // Villa Gallery & Squad Split
+        document.getElementById('propertyFilters').addEventListener('click', function (e) {
+          const btn = e.target.closest('.filter-btn');
+          if (!btn) return;
+          document.querySelectorAll('#propertyFilters .filter-btn').forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.activePropFilter = btn.getAttribute('data-filter');
+          renderVillaStage();
+        });
+        document.getElementById('stageThumbRail').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-select-villa]');
+          if (!btn) return;
+          state.selectedVillaId = btn.getAttribute('data-select-villa');
+          renderVillaStage();
+        });
+        document.getElementById('squadSlider').addEventListener('input', function (e) {
+          state.squadSize = parseInt(e.target.value, 10) || 4;
+          renderVillaStage();
+        });
+        document.getElementById('stageInquireBtn').addEventListener('click', function () {
+          const active = PROPERTIES.find(function (p) { return p.id === state.selectedVillaId; }) || PROPERTIES[0];
+          triggerChampagneCheers(active.name + ' Selected');
+          prefillDestinationAndScroll(active.destination);
+        });
+
+        // Spin the Wheel
+        document.getElementById('spinWheelBtn').addEventListener('click', function (e) {
+          emitBubblesFromEl(e.currentTarget, 14);
+          spinDestinationWheel();
+        });
+        document.getElementById('destWheelSvg').addEventListener('click', spinDestinationWheel);
+        document.getElementById('lockSpunDestBtn').addEventListener('click', function () {
+          if (state.spunDestination) {
+            triggerChampagneCheers(state.spunDestination + ' Locked In');
+            prefillDestinationAndScroll(state.spunDestination);
+          }
+        });
+
+        // Tap on Any Object Board
+        document.getElementById('objectBoard').addEventListener('click', function (e) {
+          const tile = e.target.closest('.obj-tile');
+          if (!tile) return;
+          document.querySelectorAll('.obj-tile').forEach(function (t) {
+            t.classList.remove('is-active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tile.classList.add('is-active');
+          tile.setAttribute('aria-selected', 'true');
+          state.activeObj = tile.getAttribute('data-obj');
+          renderObjectReveal();
+        });
+
+        // Creators Roster
+        document.getElementById('creatorFilters').addEventListener('click', function (e) {
+          const btn = e.target.closest('.filter-btn');
+          if (!btn) return;
+          document.querySelectorAll('#creatorFilters .filter-btn').forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.activeCreatorFilter = btn.getAttribute('data-creator-filter');
+          renderCreators();
+        });
+        document.getElementById('creatorRoster').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-creator-name]');
+          if (!btn) return;
+          state.selectedCreatorName = btn.getAttribute('data-creator-name');
+          renderCreators();
+        });
+
+        // Sales Desk Modal
+        document.getElementById('openSalesDeskBtn').addEventListener('click', function () {
+          renderSalesTable();
+          document.getElementById('salesModal').classList.add('is-open');
+        });
+        document.getElementById('closeSalesModal').addEventListener('click', function () {
+          document.getElementById('salesModal').classList.remove('is-open');
+        });
+        document.getElementById('salesModal').addEventListener('click', function (e) {
+          if (e.target.id === 'salesModal') document.getElementById('salesModal').classList.remove('is-open');
+        });
+        document.getElementById('exportCsvBtn').addEventListener('click', exportLeadsCsv);
+        document.getElementById('clearLeadsBtn').addEventListener('click', function () {
+          state.leads = [];
+          saveLeads();
+          renderSalesTable();
+          showToast('All session leads have been cleared.');
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') document.getElementById('salesModal').classList.remove('is-open');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
